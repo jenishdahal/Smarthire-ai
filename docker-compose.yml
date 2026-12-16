@@ -1,0 +1,28 @@
+services:
+  db:
+    image: mysql:8.0
+    restart: unless-stopped
+    environment:
+      MYSQL_DATABASE: smarthire
+      MYSQL_USER: smarthire
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:?set MYSQL_PASSWORD in .env}
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:?set MYSQL_ROOT_PASSWORD in .env}
+    command: --character-set-server=utf8mb4 --collation-server=utf8mb4_unicode_ci
+    volumes: [dbdata:/var/lib/mysql]
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -uroot -p$$MYSQL_ROOT_PASSWORD --silent"]
+      interval: 5s
+      retries: 20
+  web:
+    build: .
+    restart: unless-stopped
+    depends_on:
+      db: {condition: service_healthy}
+    env_file: .env
+    environment:
+      MYSQL_HOST: db
+      FLASK_ENV: production
+    ports: ["5000:5000"]
+    volumes: [uploads:/app/uploads, modelcache:/home/appuser/.cache]
+    command: sh -c "flask db upgrade && gunicorn -b 0.0.0.0:5000 -w 2 --timeout 120 run:app"
+volumes: {dbdata: {}, uploads: {}, modelcache: {}}

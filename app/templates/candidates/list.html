@@ -1,0 +1,32 @@
+{% extends 'base.html' %}{% from 'partials/macros.html' import pill, empty, pager, initials, chips %}
+{% block title %}Candidates{% endblock %}
+{% block content %}
+<div class="page-head"><div><h1>Candidates</h1><p>{{ page.total }} record(s) match your filters.</p></div>
+  <div class="d-flex gap-2"><a class="btn btn-outline-primary" href="{{ url_for('candidates.new') }}"><i class="bi bi-person-plus me-1"></i>Add manually</a>
+  <a class="btn btn-primary" href="{{ url_for('resumes.upload') }}"><i class="bi bi-cloud-arrow-up me-1"></i>Upload resumes</a></div></div>
+<div class="card mb-3"><div class="card-body">
+  <form method="get" class="row g-2 align-items-end">
+    <div class="col-lg-3"><label class="form-label" for="q">Search</label><input class="form-control" id="q" name="q" value="{{ request.args.get('q','') }}" placeholder="Name, email or skill"></div>
+    <div class="col-lg-3"><label class="form-label" for="skills">Must have skills</label><input class="form-control" id="skills" name="skills" value="{{ request.args.get('skills','') }}" placeholder="Python, Flask"></div>
+    <div class="col-6 col-lg-1"><label class="form-label" for="min_exp">Min yrs</label><input class="form-control" type="number" min="0" step="0.5" id="min_exp" name="min_exp" value="{{ request.args.get('min_exp','') }}"></div>
+    <div class="col-6 col-lg-2"><label class="form-label" for="education">Education</label><select class="form-select" id="education" name="education"><option value="">Any</option>{% for k, v in edu_choices[1:] %}<option value="{{ k }}" {{ 'selected' if request.args.get('education') == k }}>{{ v }}</option>{% endfor %}</select></div>
+    <div class="col-6 col-lg-2"><label class="form-label" for="location">Location</label><input class="form-control" id="location" name="location" value="{{ request.args.get('location','') }}"></div>
+    <div class="col-6 col-lg-1"><button class="btn btn-primary w-100" aria-label="Apply filters"><i class="bi bi-funnel"></i></button></div>
+    <div class="col-6 col-lg-3"><label class="form-label" for="status">Review status</label><select class="form-select" id="status" name="status"><option value="">Any</option>{% for k, v in review_choices %}<option value="{{ k }}" {{ 'selected' if request.args.get('status') == k }}>{{ v }}</option>{% endfor %}</select></div>
+    <div class="col-6 col-lg-3"><label class="form-label" for="processing">Processing</label><select class="form-select" id="processing" name="processing"><option value="">Any</option>{% for k in ['parsed','needs_ocr','failed','manual'] %}<option value="{{ k }}" {{ 'selected' if request.args.get('processing') == k }}>{{ k|status_label }}</option>{% endfor %}</select></div>
+    <div class="col-6 col-lg-3"><label class="form-label" for="sort">Sort by</label><select class="form-select" id="sort" name="sort">{% for k, v in [('newest','Newest'),('oldest','Oldest'),('name','Name'),('exp','Experience')] %}<option value="{{ k }}" {{ 'selected' if sort == k }}>{{ v }}</option>{% endfor %}</select></div>
+    <div class="col-6 col-lg-3"><a class="btn btn-light w-100" href="{{ url_for('candidates.index') }}">Reset</a></div>
+  </form></div></div>
+<div class="card">
+  {% if page.items %}
+  <div class="table-responsive"><table class="table table-hover"><thead><tr><th>Candidate</th><th>Skills</th><th>Experience</th><th>Education</th><th>Processing</th><th>Review</th><th></th></tr></thead><tbody>
+  {% for c in page.items %}<tr>
+    <td><div class="name-cell"><span class="av">{{ initials(c.display_name) }}</span><div><a class="fw-semibold" href="{{ url_for('candidates.detail', cid=c.id) }}">{{ c.display_name }}</a><div class="small text-muted">{{ c.email or 'no email' }}{% if c.location %} · {{ c.location }}{% endif %}</div></div></div></td>
+    <td style="max-width:280px">{{ chips(c.skill_names[:5]) }}{% if c.skill_names|length > 5 %}<span class="small text-muted">+{{ c.skill_names|length - 5 }}</span>{% endif %}</td>
+    <td>{{ (c.total_experience_years|string + ' yrs') if c.total_experience_years is not none else 'Unknown' }}</td>
+    <td>{{ c.highest_education|edu_label }}</td><td>{{ pill(c.processing_status) }}</td><td>{{ pill(c.review_status) }}</td>
+    <td class="text-end"><a class="btn btn-sm btn-light" href="{{ url_for('candidates.detail', cid=c.id) }}">View</a></td></tr>{% endfor %}
+  </tbody></table></div>{{ pager(page, 'candidates.index') }}
+  {% else %}{{ empty('people', 'No candidates found', 'Adjust the filters or upload resumes to add candidates.', url_for('resumes.upload'), 'Upload resumes') }}{% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,900 @@
+{
+ "skills": [
+  {
+   "name": "Python",
+   "category": "Programming",
+   "aliases": [
+    "py",
+    "python3"
+   ]
+  },
+  {
+   "name": "Java",
+   "category": "Programming",
+   "aliases": [
+    "java se",
+    "core java",
+    "j2ee"
+   ]
+  },
+  {
+   "name": "JavaScript",
+   "category": "Programming",
+   "aliases": [
+    "js",
+    "javascript es6",
+    "es6",
+    "ecmascript"
+   ]
+  },
+  {
+   "name": "TypeScript",
+   "category": "Programming",
+   "aliases": [
+    "ts"
+   ]
+  },
+  {
+   "name": "C++",
+   "category": "Programming",
+   "aliases": [
+    "cpp"
+   ]
+  },
+  {
+   "name": "C#",
+   "category": "Programming",
+   "aliases": [
+    "csharp",
+    "c sharp"
+   ]
+  },
+  {
+   "name": "PHP",
+   "category": "Programming",
+   "aliases": []
+  },
+  {
+   "name": "Ruby",
+   "category": "Programming",
+   "aliases": []
+  },
+  {
+   "name": "Go",
+   "category": "Programming",
+   "aliases": [
+    "golang"
+   ]
+  },
+  {
+   "name": "Rust",
+   "category": "Programming",
+   "aliases": []
+  },
+  {
+   "name": "Kotlin",
+   "category": "Programming",
+   "aliases": []
+  },
+  {
+   "name": "Swift",
+   "category": "Programming",
+   "aliases": []
+  },
+  {
+   "name": "R",
+   "category": "Programming",
+   "aliases": [
+    "r language"
+   ]
+  },
+  {
+   "name": "Scala",
+   "category": "Programming",
+   "aliases": []
+  },
+  {
+   "name": "Bash",
+   "category": "Programming",
+   "aliases": [
+    "shell scripting",
+    "shell"
+   ]
+  },
+  {
+   "name": "SQL",
+   "category": "Database",
+   "aliases": [
+    "structured query language"
+   ]
+  },
+  {
+   "name": "MySQL",
+   "category": "Database",
+   "aliases": [
+    "my sql"
+   ]
+  },
+  {
+   "name": "PostgreSQL",
+   "category": "Database",
+   "aliases": [
+    "postgres",
+    "postgre sql"
+   ]
+  },
+  {
+   "name": "MongoDB",
+   "category": "Database",
+   "aliases": [
+    "mongo"
+   ]
+  },
+  {
+   "name": "SQLite",
+   "category": "Database",
+   "aliases": []
+  },
+  {
+   "name": "Redis",
+   "category": "Database",
+   "aliases": []
+  },
+  {
+   "name": "Oracle",
+   "category": "Database",
+   "aliases": [
+    "oracle db"
+   ]
+  },
+  {
+   "name": "Flask",
+   "category": "Web Framework",
+   "aliases": [
+    "flask framework"
+   ]
+  },
+  {
+   "name": "Django",
+   "category": "Web Framework",
+   "aliases": [
+    "django framework"
+   ]
+  },
+  {
+   "name": "FastAPI",
+   "category": "Web Framework",
+   "aliases": [
+    "fast api"
+   ]
+  },
+  {
+   "name": "Spring Boot",
+   "category": "Web Framework",
+   "aliases": [
+    "springboot",
+    "spring"
+   ]
+  },
+  {
+   "name": "Hibernate",
+   "category": "Web Framework",
+   "aliases": []
+  },
+  {
+   "name": "Node.js",
+   "category": "Web Framework",
+   "aliases": [
+    "nodejs",
+    "node js",
+    "node"
+   ]
+  },
+  {
+   "name": "Express.js",
+   "category": "Web Framework",
+   "aliases": [
+    "express",
+    "expressjs"
+   ]
+  },
+  {
+   "name": "Laravel",
+   "category": "Web Framework",
+   "aliases": []
+  },
+  {
+   "name": "React",
+   "category": "Frontend",
+   "aliases": [
+    "reactjs",
+    "react.js",
+    "react js"
+   ]
+  },
+  {
+   "name": "Angular",
+   "category": "Frontend",
+   "aliases": [
+    "angularjs",
+    "angular.js"
+   ]
+  },
+  {
+   "name": "Vue.js",
+   "category": "Frontend",
+   "aliases": [
+    "vue",
+    "vuejs"
+   ]
+  },
+  {
+   "name": "HTML",
+   "category": "Frontend",
+   "aliases": [
+    "html5"
+   ]
+  },
+  {
+   "name": "CSS",
+   "category": "Frontend",
+   "aliases": [
+    "css3"
+   ]
+  },
+  {
+   "name": "Bootstrap",
+   "category": "Frontend",
+   "aliases": [
+    "bootstrap 5"
+   ]
+  },
+  {
+   "name": "Tailwind CSS",
+   "category": "Frontend",
+   "aliases": [
+    "tailwind"
+   ]
+  },
+  {
+   "name": "SASS",
+   "category": "Frontend",
+   "aliases": [
+    "scss"
+   ]
+  },
+  {
+   "name": "jQuery",
+   "category": "Frontend",
+   "aliases": []
+  },
+  {
+   "name": "REST API",
+   "category": "Backend",
+   "aliases": [
+    "restful api",
+    "rest apis",
+    "restful apis",
+    "rest",
+    "restful web services"
+   ]
+  },
+  {
+   "name": "GraphQL",
+   "category": "Backend",
+   "aliases": []
+  },
+  {
+   "name": "Microservices",
+   "category": "Backend",
+   "aliases": [
+    "microservice"
+   ]
+  },
+  {
+   "name": "Docker",
+   "category": "DevOps",
+   "aliases": [
+    "containers",
+    "containerization"
+   ]
+  },
+  {
+   "name": "Kubernetes",
+   "category": "DevOps",
+   "aliases": [
+    "k8s"
+   ]
+  },
+  {
+   "name": "Git",
+   "category": "DevOps",
+   "aliases": [
+    "github",
+    "gitlab",
+    "version control"
+   ]
+  },
+  {
+   "name": "CI/CD",
+   "category": "DevOps",
+   "aliases": [
+    "ci cd",
+    "continuous integration",
+    "jenkins"
+   ]
+  },
+  {
+   "name": "AWS",
+   "category": "Cloud",
+   "aliases": [
+    "amazon web services"
+   ]
+  },
+  {
+   "name": "Azure",
+   "category": "Cloud",
+   "aliases": [
+    "microsoft azure"
+   ]
+  },
+  {
+   "name": "Google Cloud",
+   "category": "Cloud",
+   "aliases": [
+    "gcp"
+   ]
+  },
+  {
+   "name": "Linux",
+   "category": "DevOps",
+   "aliases": [
+    "ubuntu"
+   ]
+  },
+  {
+   "name": "Terraform",
+   "category": "DevOps",
+   "aliases": []
+  },
+  {
+   "name": "Pandas",
+   "category": "Data",
+   "aliases": []
+  },
+  {
+   "name": "NumPy",
+   "category": "Data",
+   "aliases": []
+  },
+  {
+   "name": "Scikit-learn",
+   "category": "Machine Learning",
+   "aliases": [
+    "sklearn",
+    "scikit learn"
+   ]
+  },
+  {
+   "name": "TensorFlow",
+   "category": "Machine Learning",
+   "aliases": []
+  },
+  {
+   "name": "PyTorch",
+   "category": "Machine Learning",
+   "aliases": [
+    "torch"
+   ]
+  },
+  {
+   "name": "Machine Learning",
+   "category": "Machine Learning",
+   "aliases": [
+    "ml"
+   ]
+  },
+  {
+   "name": "Deep Learning",
+   "category": "Machine Learning",
+   "aliases": []
+  },
+  {
+   "name": "Natural Language Processing",
+   "category": "Machine Learning",
+   "aliases": [
+    "nlp"
+   ]
+  },
+  {
+   "name": "spaCy",
+   "category": "Machine Learning",
+   "aliases": []
+  },
+  {
+   "name": "Computer Vision",
+   "category": "Machine Learning",
+   "aliases": []
+  },
+  {
+   "name": "Data Analysis",
+   "category": "Data",
+   "aliases": [
+    "data analytics",
+    "data analyst"
+   ]
+  },
+  {
+   "name": "Data Visualization",
+   "category": "Data",
+   "aliases": [
+    "data visualisation"
+   ]
+  },
+  {
+   "name": "Statistics",
+   "category": "Data",
+   "aliases": [
+    "statistical analysis"
+   ]
+  },
+  {
+   "name": "Excel",
+   "category": "Data",
+   "aliases": [
+    "microsoft excel",
+    "ms excel",
+    "advanced excel"
+   ]
+  },
+  {
+   "name": "Power BI",
+   "category": "Data",
+   "aliases": [
+    "powerbi"
+   ]
+  },
+  {
+   "name": "Tableau",
+   "category": "Data",
+   "aliases": []
+  },
+  {
+   "name": "ETL",
+   "category": "Data",
+   "aliases": []
+  },
+  {
+   "name": "Matplotlib",
+   "category": "Data",
+   "aliases": []
+  },
+  {
+   "name": "Apache Spark",
+   "category": "Data",
+   "aliases": [
+    "spark",
+    "pyspark"
+   ]
+  },
+  {
+   "name": "Hadoop",
+   "category": "Data",
+   "aliases": []
+  },
+  {
+   "name": "Data Cleaning",
+   "category": "Data",
+   "aliases": [
+    "data cleansing",
+    "data wrangling"
+   ]
+  },
+  {
+   "name": "A/B Testing",
+   "category": "Data",
+   "aliases": [
+    "ab testing"
+   ]
+  },
+  {
+   "name": "Figma",
+   "category": "Design",
+   "aliases": []
+  },
+  {
+   "name": "Adobe XD",
+   "category": "Design",
+   "aliases": [
+    "xd"
+   ]
+  },
+  {
+   "name": "Sketch",
+   "category": "Design",
+   "aliases": []
+  },
+  {
+   "name": "Adobe Photoshop",
+   "category": "Design",
+   "aliases": [
+    "photoshop"
+   ]
+  },
+  {
+   "name": "Adobe Illustrator",
+   "category": "Design",
+   "aliases": [
+    "illustrator"
+   ]
+  },
+  {
+   "name": "UI Design",
+   "category": "Design",
+   "aliases": [
+    "user interface design",
+    "ui designing"
+   ]
+  },
+  {
+   "name": "UX Design",
+   "category": "Design",
+   "aliases": [
+    "user experience design",
+    "ux research",
+    "ux designing"
+   ]
+  },
+  {
+   "name": "Wireframing",
+   "category": "Design",
+   "aliases": [
+    "wireframes",
+    "wireframe"
+   ]
+  },
+  {
+   "name": "Prototyping",
+   "category": "Design",
+   "aliases": [
+    "prototypes"
+   ]
+  },
+  {
+   "name": "User Research",
+   "category": "Design",
+   "aliases": [
+    "usability testing"
+   ]
+  },
+  {
+   "name": "Design Thinking",
+   "category": "Design",
+   "aliases": []
+  },
+  {
+   "name": "SEO",
+   "category": "Marketing",
+   "aliases": [
+    "search engine optimization",
+    "search engine optimisation"
+   ]
+  },
+  {
+   "name": "SEM",
+   "category": "Marketing",
+   "aliases": [
+    "search engine marketing"
+   ]
+  },
+  {
+   "name": "Google Analytics",
+   "category": "Marketing",
+   "aliases": [
+    "ga4"
+   ]
+  },
+  {
+   "name": "Google Ads",
+   "category": "Marketing",
+   "aliases": [
+    "adwords",
+    "ppc",
+    "pay per click"
+   ]
+  },
+  {
+   "name": "Social Media Marketing",
+   "category": "Marketing",
+   "aliases": [
+    "smm",
+    "social media management"
+   ]
+  },
+  {
+   "name": "Content Marketing",
+   "category": "Marketing",
+   "aliases": [
+    "content strategy"
+   ]
+  },
+  {
+   "name": "Email Marketing",
+   "category": "Marketing",
+   "aliases": [
+    "mailchimp"
+   ]
+  },
+  {
+   "name": "Facebook Ads",
+   "category": "Marketing",
+   "aliases": [
+    "meta ads"
+   ]
+  },
+  {
+   "name": "Copywriting",
+   "category": "Marketing",
+   "aliases": []
+  },
+  {
+   "name": "Digital Marketing",
+   "category": "Marketing",
+   "aliases": []
+  },
+  {
+   "name": "Brand Management",
+   "category": "Marketing",
+   "aliases": [
+    "branding"
+   ]
+  },
+  {
+   "name": "Market Research",
+   "category": "Marketing",
+   "aliases": []
+  },
+  {
+   "name": "Selenium",
+   "category": "Testing",
+   "aliases": []
+  },
+  {
+   "name": "PyTest",
+   "category": "Testing",
+   "aliases": []
+  },
+  {
+   "name": "JUnit",
+   "category": "Testing",
+   "aliases": []
+  },
+  {
+   "name": "Unit Testing",
+   "category": "Testing",
+   "aliases": []
+  },
+  {
+   "name": "Agile",
+   "category": "Methodology",
+   "aliases": [
+    "scrum"
+   ]
+  },
+  {
+   "name": "Jira",
+   "category": "Methodology",
+   "aliases": []
+  },
+  {
+   "name": "Project Management",
+   "category": "Methodology",
+   "aliases": []
+  },
+  {
+   "name": "Communication",
+   "category": "Soft Skill",
+   "aliases": [
+    "communication skills"
+   ]
+  },
+  {
+   "name": "Teamwork",
+   "category": "Soft Skill",
+   "aliases": [
+    "team work",
+    "collaboration"
+   ]
+  },
+  {
+   "name": "Problem Solving",
+   "category": "Soft Skill",
+   "aliases": [
+    "problem-solving"
+   ]
+  },
+  {
+   "name": "Leadership",
+   "category": "Soft Skill",
+   "aliases": []
+  },
+  {
+   "name": "Maven",
+   "category": "DevOps",
+   "aliases": []
+  },
+  {
+   "name": "OOP",
+   "category": "Programming",
+   "aliases": [
+    "object oriented programming",
+    "object-oriented programming"
+   ]
+  },
+  {
+   "name": "Data Structures",
+   "category": "Programming",
+   "aliases": [
+    "algorithms",
+    "data structures and algorithms",
+    "dsa"
+   ]
+  },
+  {
+   "name": "JSON",
+   "category": "Backend",
+   "aliases": []
+  },
+  {
+   "name": "AJAX",
+   "category": "Frontend",
+   "aliases": []
+  },
+  {
+   "name": "WordPress",
+   "category": "Web Framework",
+   "aliases": []
+  },
+  {
+   "name": "Android",
+   "category": "Mobile",
+   "aliases": [
+    "android development"
+   ]
+  },
+  {
+   "name": "Flutter",
+   "category": "Mobile",
+   "aliases": []
+  },
+  {
+   "name": "React Native",
+   "category": "Mobile",
+   "aliases": []
+  }
+ ],
+ "related_groups": [
+  [
+   "Flask",
+   "Django",
+   "FastAPI"
+  ],
+  [
+   "Python",
+   "Pandas",
+   "NumPy"
+  ],
+  [
+   "React",
+   "Angular",
+   "Vue.js"
+  ],
+  [
+   "Java",
+   "Spring Boot",
+   "Hibernate"
+  ],
+  [
+   "MySQL",
+   "PostgreSQL",
+   "SQL",
+   "SQLite",
+   "Oracle"
+  ],
+  [
+   "Machine Learning",
+   "Deep Learning",
+   "Scikit-learn",
+   "TensorFlow",
+   "PyTorch",
+   "Natural Language Processing",
+   "spaCy"
+  ],
+  [
+   "Power BI",
+   "Tableau",
+   "Data Visualization",
+   "Matplotlib"
+  ],
+  [
+   "Data Analysis",
+   "Statistics",
+   "Excel",
+   "Data Cleaning"
+  ],
+  [
+   "AWS",
+   "Azure",
+   "Google Cloud"
+  ],
+  [
+   "Docker",
+   "Kubernetes"
+  ],
+  [
+   "Figma",
+   "Adobe XD",
+   "Sketch",
+   "Wireframing",
+   "Prototyping"
+  ],
+  [
+   "UI Design",
+   "UX Design",
+   "User Research",
+   "Design Thinking"
+  ],
+  [
+   "SEO",
+   "SEM",
+   "Google Ads",
+   "Google Analytics",
+   "Digital Marketing"
+  ],
+  [
+   "Social Media Marketing",
+   "Content Marketing",
+   "Email Marketing",
+   "Facebook Ads",
+   "Copywriting"
+  ],
+  [
+   "HTML",
+   "CSS",
+   "Bootstrap",
+   "Tailwind CSS",
+   "SASS"
+  ],
+  [
+   "Node.js",
+   "Express.js",
+   "JavaScript",
+   "TypeScript"
+  ],
+  [
+   "Selenium",
+   "PyTest",
+   "JUnit",
+   "Unit Testing"
+  ],
+  [
+   "Agile",
+   "Jira",
+   "Project Management"
+  ],
+  [
+   "MongoDB",
+   "Redis"
+  ]
+ ],
+ "strict_names": [
+  "R",
+  "Go",
+  "Swift",
+  "Rust",
+  "Sketch",
+  "Oracle",
+  "Shell",
+  "Bash"
+ ]
+}

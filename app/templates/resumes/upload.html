@@ -1,0 +1,22 @@
+{% extends 'base.html' %}{% from 'partials/macros.html' import pill, empty %}
+{% block title %}Upload resumes{% endblock %}
+{% block content %}
+<div class="page-head"><div><h1>Upload resumes</h1><p>PDF or DOCX, up to {{ config.MAX_UPLOAD_MB }} MB each. Files are validated, stored privately and parsed with NLP.</p></div></div>
+<div class="row g-3"><div class="col-lg-7">
+ <form id="uploadForm" method="post" enctype="multipart/form-data" action="{{ url_for('resumes.upload') }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <div class="dropzone" id="dropzone" tabindex="0" role="button" aria-label="Choose resume files"><i class="bi bi-cloud-arrow-up"></i><h5 class="mt-2">Drag &amp; drop resumes here</h5><p class="text-muted mb-0">or click to browse · multiple files supported</p></div>
+  <noscript><div class="mt-3"><input class="form-control mb-2" type="file" name="resumes" accept=".pdf,.docx" multiple><button class="btn btn-primary">Upload</button></div></noscript>
+  <input type="file" id="fileInput" accept=".pdf,.docx" multiple hidden>
+ </form>
+ <div class="card mt-3 d-none" id="queueCard"><div class="card-header">Processing queue<button class="btn btn-primary btn-sm" id="startBtn" type="button"><i class="bi bi-play-fill me-1"></i>Upload &amp; process</button></div>
+  <div class="table-responsive"><table class="table"><thead><tr><th>File</th><th>Progress</th><th>Result</th></tr></thead><tbody id="queue"></tbody></table></div>
+  <div class="alert alert-success m-3 d-none" id="doneNote">Done. <a href="{{ url_for('candidates.index') }}">Review candidates</a> - extracted data may contain errors and should be verified.</div></div>
+ {% if results %}<div class="card mt-3"><div class="card-header">Results</div><div class="table-responsive"><table class="table"><thead><tr><th>File</th><th>Status</th><th>Details</th></tr></thead><tbody>
+  {% for r in results %}<tr><td class="text-break">{{ r.filename }}</td><td>{{ pill({'ok':'parsed','duplicate':'on_hold','needs_ocr':'needs_ocr','failed':'failed','rejected':'failed'}[r.status]) }}</td><td>{{ r.message }}{% if r.candidate_id %} <a href="{{ url_for('candidates.detail', cid=r.candidate_id) }}">Open</a>{% endif %}</td></tr>{% endfor %}</tbody></table></div></div>{% endif %}
+</div>
+<div class="col-lg-5"><div class="card"><div class="card-header">Recent uploads</div>
+ {% if recent %}<ul class="list-group list-group-flush">{% for c in recent %}<li class="list-group-item d-flex justify-content-between"><div><a href="{{ url_for('candidates.detail', cid=c.id) }}">{{ c.display_name }}</a><div class="small text-muted text-break">{{ c.resume_original_name }} · {{ c.created_at|ago }}</div></div>{{ pill(c.processing_status) }}</li>{% endfor %}</ul>
+ {% else %}{{ empty('file-earmark','Nothing uploaded yet','Your processed resumes will be listed here.') }}{% endif %}</div>
+ <div class="card mt-3"><div class="card-body small text-muted"><strong class="text-body">Notes</strong><ul class="mb-0 mt-1"><li>Scanned (image-only) PDFs are flagged <em>OCR required</em>; OCR is not performed.</li><li>Duplicates are detected by file hash and e-mail.</li><li>Missing fields are left empty, never guessed.</li></ul></div></div></div></div>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/upload.js') }}"></script>{% endblock %}

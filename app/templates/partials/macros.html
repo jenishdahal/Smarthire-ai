@@ -1,0 +1,62 @@
+{% macro nav_link(endpoint, icon, label) %}
+  {% set section = endpoint.split('.')[0] %}
+  <a class="side-link {{ 'active' if request.endpoint and request.endpoint.split('.')[0] == section }}" href="{{ url_for(endpoint) }}"
+     {% if request.endpoint and request.endpoint.split('.')[0] == section %}aria-current="page"{% endif %}><i class="bi bi-{{ icon }}"></i>{{ label }}</a>
+{% endmacro %}
+
+{% macro csrf() %}<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">{% endmacro %}
+
+{% macro score_bar(v) %}
+  {% set val = v or 0 %}
+  <div class="sbar {{ val|score_class }}" role="img" aria-label="{{ '%.1f'|format(val) }} percent"><div class="track"><div class="fill" style="width:{{ val }}%"></div></div><span class="val">{{ '%.1f'|format(val) }}%</span></div>
+{% endmacro %}
+
+{% macro pill(status) %}
+  {% set colors = {'awaiting_review':'amber','reviewed':'blue','shortlisted':'green','on_hold':'gray','parsed':'green','manual':'purple','pending':'gray',
+     'needs_ocr':'amber','failed':'red','active':'green','draft':'gray','paused':'amber','closed':'red','admin':'purple','recruiter':'blue'} %}
+  <span class="pill pill-{{ colors.get(status, 'gray') }}">{{ status|status_label }}</span>
+{% endmacro %}
+
+{% macro empty(icon, title, text, url=None, label=None) %}
+  <div class="empty"><i class="bi bi-{{ icon }}"></i><h5>{{ title }}</h5><p class="mb-3">{{ text }}</p>
+  {% if url %}<a class="btn btn-primary" href="{{ url }}">{{ label }}</a>{% endif %}</div>
+{% endmacro %}
+
+{% macro pager(page, endpoint) %}
+  {% if page.pages > 1 %}
+  <nav class="d-flex justify-content-between align-items-center p-3 border-top" aria-label="Pagination">
+    <small class="text-muted">Showing {{ (page.page - 1) * page.per_page + 1 }}–{{ (page.page - 1) * page.per_page + page.items|length }} of {{ page.total }}</small>
+    <ul class="pagination pagination-sm mb-0">
+      {% set args = request.args.to_dict() %}{% set _ = args.pop('page', None) %}
+      <li class="page-item {{ 'disabled' if not page.has_prev }}"><a class="page-link" href="{{ url_for(endpoint, page=page.prev_num, **args) if page.has_prev else '#' }}">Prev</a></li>
+      {% for p in page.iter_pages(left_edge=1, right_edge=1, left_current=1, right_current=2) %}
+        {% if p %}<li class="page-item {{ 'active' if p == page.page }}"><a class="page-link" href="{{ url_for(endpoint, page=p, **args) }}">{{ p }}</a></li>
+        {% else %}<li class="page-item disabled"><span class="page-link">…</span></li>{% endif %}
+      {% endfor %}
+      <li class="page-item {{ 'disabled' if not page.has_next }}"><a class="page-link" href="{{ url_for(endpoint, page=page.next_num, **args) if page.has_next else '#' }}">Next</a></li>
+    </ul>
+  </nav>
+  {% endif %}
+{% endmacro %}
+
+{% macro field(f, hint=None, rows=None) %}
+  <div class="mb-3">
+    <label class="form-label" for="{{ f.id }}">{{ f.label.text }}{% if f.flags.required %} <span class="text-danger">*</span>{% endif %}</label>
+    {% if f.type == 'TextAreaField' %}{{ f(class='form-control' + (' is-invalid' if f.errors else ''), rows=rows or 3) }}
+    {% elif f.type == 'SelectField' %}{{ f(class='form-select' + (' is-invalid' if f.errors else '')) }}
+    {% else %}{{ f(class='form-control' + (' is-invalid' if f.errors else '')) }}{% endif %}
+    {% if hint %}<div class="form-text">{{ hint }}</div>{% endif %}
+    {% for e in f.errors %}<div class="invalid-feedback d-block">{{ e }}</div>{% endfor %}
+  </div>
+{% endmacro %}
+
+{% macro chips(items, cls='') %}{% for s in items or [] %}<span class="chip {{ cls }}">{{ s }}</span>{% endfor %}{% endmacro %}
+
+{% macro initials(name) %}{{ ((name or '?').split()|map('first')|list)[:2]|join|upper }}{% endmacro %}
+
+{% macro conf(c, key) %}
+  {% set v = (c.extraction_confidence or {}).get(key) %}
+  {% if c.processing_status == 'parsed' and v %}
+    <span class="pill pill-{{ {'high':'green','medium':'blue','low':'amber','missing':'gray'}.get(v,'gray') }}" title="Extraction confidence">{{ 'verified' if c.manually_verified else v }}</span>
+  {% endif %}
+{% endmacro %}

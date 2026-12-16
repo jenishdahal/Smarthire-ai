@@ -1,0 +1,63 @@
+{% extends 'base.html' %}{% from 'partials/macros.html' import score_bar, pill, empty, initials %}
+{% block title %}Dashboard{% endblock %}
+{% block content %}
+{% set s = d.stats %}
+<div class="page-head"><div><h1>Hello, {{ current_user.name.split()[0] }} 👋</h1><p>Live overview calculated from your recruitment data.</p></div>
+  <div class="d-flex gap-2"><a class="btn btn-outline-primary" href="{{ url_for('jobs.new') }}"><i class="bi bi-plus-lg me-1"></i>New job</a>
+  <a class="btn btn-primary" href="{{ url_for('resumes.upload') }}"><i class="bi bi-cloud-arrow-up me-1"></i>Upload resumes</a></div></div>
+
+{% if s.candidates == 0 and s.total_jobs == 0 %}
+<div class="hero mb-4"><h3>Let's get your first match running</h3>
+  <p class="mb-3 text-white-50">Your workspace is empty. Three quick steps:</p>
+  <div class="row g-3">
+    <div class="col-md-4"><div class="p-3 rounded-3 bg-white bg-opacity-10"><strong>1 · Create a job</strong><br><small>Paste a job description and let the analyzer extract requirements.</small><br><a class="btn btn-sm btn-light mt-2" href="{{ url_for('jobs.new') }}">Create job</a></div></div>
+    <div class="col-md-4"><div class="p-3 rounded-3 bg-white bg-opacity-10"><strong>2 · Upload resumes</strong><br><small>PDF or DOCX files are parsed into structured profiles.</small><br><a class="btn btn-sm btn-light mt-2" href="{{ url_for('resumes.upload') }}">Upload</a></div></div>
+    <div class="col-md-4"><div class="p-3 rounded-3 bg-white bg-opacity-10"><strong>3 · Match &amp; ask the assistant</strong><br><small>Rank candidates and ask for explanations.</small><br><a class="btn btn-sm btn-light mt-2" href="{{ url_for('agent.index') }}">Open assistant</a></div></div>
+  </div>
+  <p class="small text-white-50 mt-3 mb-0">Admins can load fictional demo data with <code>flask seed-demo</code>.</p></div>
+{% endif %}
+
+<div class="row g-3 mb-3">
+  {% for ico, cls, n, l in [('people','blue',s.candidates,'Total candidates'),('file-earmark-text','purple',s.resumes,'Uploaded resumes'),('briefcase','green',s.active_jobs,'Active jobs'),
+     ('bullseye','navy',s.match_operations,'Matching operations'),('graph-up','amber',(s.avg_score|string + '%') if s.avg_score is not none else '0%','Average match score'),('hourglass-split','blue',s.awaiting_review,'Awaiting review')] %}
+  <div class="col-6 col-md-4 col-xl-2"><div class="card stat"><div class="ico ico-{{ cls }}"><i class="bi bi-{{ ico }}"></i></div><div><div class="num">{{ n }}</div><div class="lbl">{{ l }}</div></div></div></div>
+  {% endfor %}
+</div>
+{% if s.needs_attention %}<div class="alert alert-warning"><i class="bi bi-exclamation-triangle me-1"></i>{{ s.needs_attention }} resume(s) could not be fully processed (scanned/corrupted). <a href="{{ url_for('candidates.index', processing='needs_ocr') }}">Review OCR-required</a> · <a href="{{ url_for('candidates.index', processing='failed') }}">Failed</a></div>{% endif %}
+
+<div class="row g-3 mb-3">
+  <div class="col-lg-5"><div class="card h-100"><div class="card-header">Match score distribution</div><div class="card-body">
+    {% if d.chart.dist_values|sum %}<canvas id="distChart" height="210"></canvas>{% else %}{{ empty('bar-chart','No matches yet','Run matching on a job to see how candidate scores are distributed.') }}{% endif %}</div></div></div>
+  <div class="col-lg-4"><div class="card h-100"><div class="card-header">Job-wise average score &amp; matches</div><div class="card-body">
+    {% if d.job_stats %}<canvas id="jobChart" height="230"></canvas>{% else %}{{ empty('briefcase','No jobs yet','Create a job to track its matching statistics.') }}{% endif %}</div></div></div>
+  <div class="col-lg-3"><div class="card h-100"><div class="card-header">Review pipeline</div><div class="card-body">
+    {% if s.candidates %}<canvas id="reviewChart" height="230"></canvas>{% else %}{{ empty('people','No candidates','Upload resumes to start a pipeline.') }}{% endif %}</div></div></div>
+</div>
+<script type="application/json" id="chart-data">{{ d.chart|tojson }}</script>
+
+<div class="row g-3 mb-3">
+  <div class="col-lg-7"><div class="card h-100"><div class="card-header">Top candidates by match score<a class="small" href="{{ url_for('matching.index') }}">All matching</a></div>
+    {% if d.top_matches %}<div class="table-responsive"><table class="table table-hover"><thead><tr><th>Candidate</th><th>Job</th><th style="width:210px">Score</th><th></th></tr></thead><tbody>
+      {% for r in d.top_matches %}<tr><td><div class="name-cell"><span class="av">{{ initials(r.candidate.display_name) }}</span><a href="{{ url_for('candidates.detail', cid=r.candidate_id) }}">{{ r.candidate.display_name }}</a></div></td>
+        <td><a href="{{ url_for('jobs.detail', jid=r.job_id) }}">{{ r.job.title }}</a></td><td>{{ score_bar(r.final_score) }}</td>
+        <td><a class="btn btn-sm btn-light" href="{{ url_for('matching.result', rid=r.id) }}">Why?</a></td></tr>{% endfor %}</tbody></table></div>
+    {% else %}{{ empty('trophy','No ranked candidates yet','Open a job and run matching to see the best-fit candidates here.', url_for('matching.index'), 'Go to matching') }}{% endif %}</div></div>
+  <div class="col-lg-5"><div class="card h-100"><div class="card-header">Awaiting review<a class="small" href="{{ url_for('candidates.index', status='awaiting_review') }}">View all</a></div>
+    {% if d.awaiting %}<ul class="list-group list-group-flush">{% for c in d.awaiting %}<li class="list-group-item d-flex justify-content-between align-items-center">
+      <div class="name-cell"><span class="av">{{ initials(c.display_name) }}</span><div><a href="{{ url_for('candidates.detail', cid=c.id) }}">{{ c.display_name }}</a><div class="small text-muted">{{ c.created_at|ago }}</div></div></div>{{ pill(c.processing_status) }}</li>{% endfor %}</ul>
+    {% else %}{{ empty('check2-circle','All caught up','No candidates are waiting for review.') }}{% endif %}</div></div>
+</div>
+
+<div class="row g-3">
+  <div class="col-lg-4"><div class="card h-100"><div class="card-header">Recent candidates</div>
+    {% if d.recent_candidates %}<ul class="list-group list-group-flush">{% for c in d.recent_candidates %}<li class="list-group-item"><a href="{{ url_for('candidates.detail', cid=c.id) }}">{{ c.display_name }}</a><div class="small text-muted">{{ c.created_at|ago }} · {{ c.skill_names|length }} skills</div></li>{% endfor %}</ul>
+    {% else %}{{ empty('person-plus','No candidates','Upload resumes to add candidates.') }}{% endif %}</div></div>
+  <div class="col-lg-4"><div class="card h-100"><div class="card-header">Recent jobs</div>
+    {% if d.recent_jobs %}<ul class="list-group list-group-flush">{% for j in d.recent_jobs %}<li class="list-group-item d-flex justify-content-between"><div><a href="{{ url_for('jobs.detail', jid=j.id) }}">{{ j.title }}</a><div class="small text-muted">{{ j.created_at|ago }}</div></div>{{ pill(j.status) }}</li>{% endfor %}</ul>
+    {% else %}{{ empty('briefcase','No jobs','Create your first job vacancy.', url_for('jobs.new'), 'Create job') }}{% endif %}</div></div>
+  <div class="col-lg-4"><div class="card h-100"><div class="card-header">Recent activity</div><div class="card-body">
+    {% if d.activity %}<ul class="timeline">{% for a in d.activity %}<li><span class="tl-dot"></span><div><strong>{{ a.action|status_label }}</strong> <span class="text-muted">{{ a.details[:60] if a.details }}</span><div class="small text-muted">{{ a.user.name if a.user else 'System' }} · {{ a.created_at|ago }}</div></div></li>{% endfor %}</ul>
+    {% else %}{{ empty('clock-history','No activity','Actions you take will be listed here.') }}{% endif %}</div></div></div>
+</div>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='vendor/chartjs/chart.umd.js') }}"></script><script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>{% endblock %}

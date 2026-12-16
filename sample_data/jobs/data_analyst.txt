@@ -1,0 +1,11 @@
+We need a Data Analyst to turn data into decisions.
+
+Requirements:
+- SQL and Excel
+- Experience with Power BI or Tableau
+- Bachelor's degree in Statistics, Mathematics or Computer Science
+- At least 2 years of experience
+
+Preferred:
+- Python and Pandas
+- A/B Testing

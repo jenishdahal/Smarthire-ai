@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}{% endblock %} · SmartHire AI</title>
+<link rel="icon" href="{{ url_for('static', filename='images/favicon.svg') }}" type="image/svg+xml">
+<link rel="stylesheet" href="{{ url_for('static', filename='vendor/bootstrap/bootstrap.min.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='vendor/bootstrap-icons/bootstrap-icons.min.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/app.css') }}"></head>
+<body><div class="auth-wrap">
+  <section class="auth-art">
+    <div class="brand p-0"><span class="brand-mark"><i class="bi bi-stars"></i></span> SmartHire AI</div>
+    <div>
+      <h1 class="display-6 fw-bold mb-3">Screen smarter.<br>Decide as a human.</h1>
+      <p class="lead text-white-50">Agentic AI-powered resume screening and job matching with transparent, explainable scores.</p>
+      <div class="feat"><i class="bi bi-file-earmark-person"></i><div><strong>Resume parsing</strong><br><small>PDF &amp; DOCX to structured profiles using NLP</small></div></div>
+      <div class="feat"><i class="bi bi-diagram-3"></i><div><strong>Hybrid matching</strong><br><small>Skills 40% · Semantic 30% · Experience 20% · Education 10%</small></div></div>
+      <div class="feat"><i class="bi bi-robot"></i><div><strong>Recruitment assistant</strong><br><small>Natural-language requests executed through approved tools</small></div></div>
+    </div>
+    <small class="text-white-50">MCA Project · Gomendra Multiple College · Purbanchal University</small>
+  </section>
+  <section class="auth-form"><div class="auth-card">
+    {% with msgs = get_flashed_messages(with_categories=true) %}{% for cat, m in msgs %}
+      <div class="alert alert-{{ cat }} alert-dismissible fade show" role="alert">{{ m }}<button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button></div>
+    {% endfor %}{% endwith %}
+    {% block form %}{% endblock %}
+  </div></section>
+</div>
+<script src="{{ url_for('static', filename='vendor/bootstrap/bootstrap.bundle.min.js') }}"></script>
+<script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body></html>

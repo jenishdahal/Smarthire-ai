@@ -1,0 +1,26 @@
+Aarav Sharma
+aarav.sharma@example.com | +977 9800000001 | Kathmandu, Nepal
+
+Summary
+Backend developer with 5 years of experience building REST APIs and data services in Python.
+
+Experience
+Senior Python Developer | TechNova Pvt Ltd | Jan 2021 - Present
+- Built REST APIs with Flask and FastAPI serving 2M requests a day
+- Designed MySQL and PostgreSQL schemas, wrote unit tests with PyTest
+- Containerised services with Docker and set up CI/CD pipelines
+Python Developer | CodeCraft Solutions | Jun 2019 - Dec 2020
+- Developed Django web applications and Celery workers
+
+Education
+Master of Computer Application (MCA) - Purbanchal University, 2019
+Bachelor of Science in Computer Science - Tribhuvan University, 2016
+
+Skills
+Python, Flask, FastAPI, Django, MySQL, PostgreSQL, REST API, Docker, Git, PyTest, Linux
+
+Certifications
+AWS Certified Developer - Associate
+
+Languages
+English, Nepali, Hindi

@@ -1,0 +1,10 @@
+Join our team as a Web Developer creating responsive client websites.
+
+Requirements:
+- Proficiency in JavaScript, HTML and CSS
+- Experience with React
+- Bachelor's degree
+- 2 years of experience
+
+Nice to have:
+- Bootstrap, Tailwind CSS and Figma

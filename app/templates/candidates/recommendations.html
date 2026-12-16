@@ -1,0 +1,20 @@
+{% extends 'base.html' %}{% from 'partials/macros.html' import score_bar, chips, empty, csrf, pill %}
+{% block title %}Recommended jobs{% endblock %}
+{% block content %}
+<div class="page-head"><div><h1>Recommended jobs for {{ c.display_name }}</h1><p>Compared against {{ n_active }} active job(s) with the same hybrid engine. Closed, paused, draft and expired jobs are excluded.</p></div>
+ <div class="d-flex gap-2"><a class="btn btn-light" href="{{ url_for('candidates.detail', cid=c.id) }}">Back to profile</a>
+ <form method="post" data-loading="Recalculating...">{{ csrf() }}<button class="btn btn-primary"><i class="bi bi-arrow-repeat me-1"></i>Recalculate</button></form></div></div>
+{% if rows %}
+<div class="row g-3">{% for r in rows %}{% set d = r.details or {} %}
+ <div class="col-lg-6"><div class="card h-100"><div class="card-body">
+  <div class="d-flex justify-content-between align-items-start mb-2"><div><span class="text-muted small">#{{ loop.index }}</span><h5 class="mb-0"><a href="{{ url_for('jobs.detail', jid=r.job_id) }}">{{ r.job.title }}</a></h5><small class="text-muted">{{ r.job.company or '' }}</small></div><div class="big-score text-primary" style="font-size:1.8rem">{{ '%.0f'|format(r.final_score) }}%</div></div>
+  {{ score_bar(r.final_score) }}
+  <div class="mt-3 small"><strong>Matching skills:</strong> {{ chips(r.matched_skills, 'ok') or '—' }}{% if not r.matched_skills %}<span class="text-muted">none</span>{% endif %}</div>
+  <div class="small"><strong>Missing requirements:</strong> {{ chips(r.missing_skills, 'miss') }}{% if not r.missing_skills %}<span class="text-muted">none</span>{% endif %}</div>
+  <div class="small mt-2"><strong>Experience:</strong> {{ '%.0f'|format(r.experience_score) }}/100 · {{ (d.get('experience') or {}).get('policy','') }}</div>
+  <div class="small"><strong>Education:</strong> {{ '%.0f'|format(r.education_score) }}/100 · {{ (d.get('education') or {}).get('policy','') }}</div>
+  <div class="small text-muted mt-2">{{ (r.strengths or [])[:2]|join(' · ') }}</div>
+  <a class="btn btn-sm btn-light mt-3" href="{{ url_for('matching.result', rid=r.id) }}">Full explanation</a>
+ </div></div></div>{% endfor %}</div>
+{% else %}<div class="card">{{ empty('lightbulb','No recommendations', 'There are no active jobs to compare with, or this candidate has no parsed profile.', url_for('jobs.new'), 'Create a job') }}</div>{% endif %}
+{% endblock %}

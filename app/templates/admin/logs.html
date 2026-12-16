@@ -1,0 +1,11 @@
+{% extends 'base.html' %}{% from 'partials/macros.html' import pager, empty %}
+{% block title %}Activity logs{% endblock %}
+{% block content %}
+<div class="page-head"><div><h1>Activity logs</h1><p>Audit trail of important actions ({{ page.total }} entries).</p></div></div>
+<div class="card mb-3"><div class="card-body"><form class="row g-2" method="get"><div class="col-md-4"><label class="form-label" for="action">Action</label><select class="form-select" id="action" name="action"><option value="">All</option>{% for a in actions %}<option {{ 'selected' if request.args.get('action') == a }}>{{ a }}</option>{% endfor %}</select></div>
+ <div class="col-md-4"><label class="form-label" for="user">User</label><select class="form-select" id="user" name="user"><option value="">All</option>{% for u in users %}<option value="{{ u.id }}" {{ 'selected' if request.args.get('user')|string == u.id|string }}>{{ u.name }}</option>{% endfor %}</select></div>
+ <div class="col-md-4 d-flex align-items-end gap-2"><button class="btn btn-primary flex-fill">Filter</button><a class="btn btn-light" href="{{ url_for('admin.logs') }}">Reset</a></div></form></div></div>
+<div class="card">{% if page.items %}<div class="table-responsive"><table class="table table-sm"><thead><tr><th>When</th><th>User</th><th>Action</th><th>Entity</th><th>Details</th><th>IP</th></tr></thead><tbody>
+{% for a in page.items %}<tr><td class="text-nowrap small">{{ a.created_at|dt }}</td><td>{{ a.user.name if a.user else '—' }}</td><td><span class="pill pill-blue">{{ a.action }}</span></td><td class="small">{{ a.entity_type or '' }} {{ a.entity_id or '' }}</td><td class="small text-break">{{ a.details or '' }}</td><td class="small">{{ a.ip_address or '' }}</td></tr>{% endfor %}</tbody></table></div>{{ pager(page, 'admin.logs') }}
+{% else %}{{ empty('journal-text','No log entries','Actions will appear here.') }}{% endif %}</div>
+{% endblock %}

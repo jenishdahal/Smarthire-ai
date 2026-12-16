@@ -1,0 +1,11 @@
+{% extends 'base.html' %}{% from 'partials/macros.html' import pill, empty %}
+{% block title %}Matching{% endblock %}
+{% block content %}
+<div class="page-head"><div><h1>Candidate matching</h1><p>Choose a job to rank candidates with the hybrid engine (Skills 40% · Semantic 30% · Experience 20% · Education 10%).</p></div></div>
+<div class="row g-3"><div class="col-lg-7"><div class="card"><div class="card-header">Jobs</div>
+ {% if jobs %}<ul class="list-group list-group-flush">{% for j in jobs %}<li class="list-group-item d-flex justify-content-between align-items-center"><div><a class="fw-semibold" href="{{ url_for('matching.job_results', jid=j.id) }}">{{ j.title }}</a><div class="small text-muted">{{ counts[j.id] }} scored candidate(s)</div></div><div class="d-flex align-items-center gap-2">{{ pill(j.status) }}<a class="btn btn-sm btn-primary" href="{{ url_for('matching.job_results', jid=j.id) }}">Open</a></div></li>{% endfor %}</ul>
+ {% else %}{{ empty('briefcase','No jobs yet','Create a job first.', url_for('jobs.new'), 'Create job') }}{% endif %}</div></div>
+<div class="col-lg-5"><div class="card"><div class="card-header">Recent matching operations</div>
+ {% if runs %}<ul class="list-group list-group-flush">{% for r in runs %}<li class="list-group-item small"><strong>{{ r.kind|status_label }}</strong> · {{ r.pairs_scored }} pair(s){% if r.average_score is not none %} · avg {{ r.average_score }}%{% endif %}<div class="text-muted">{{ r.created_at|dt }} · {{ r.runtime_ms }} ms · {{ r.model_name }}</div></li>{% endfor %}</ul>
+ {% else %}{{ empty('clock-history','No operations yet','Runs will be listed here.') }}{% endif %}</div></div></div>
+{% endblock %}

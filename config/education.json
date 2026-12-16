@@ -1,0 +1,161 @@
+{
+ "levels": [
+  {
+   "key": "high_school",
+   "rank": 1,
+   "label": "High School",
+   "aliases": [
+    "high school",
+    "secondary school",
+    "slc",
+    "+2",
+    "plus two",
+    "higher secondary",
+    "a-levels",
+    "a levels"
+   ]
+  },
+  {
+   "key": "diploma",
+   "rank": 2,
+   "label": "Diploma",
+   "aliases": [
+    "diploma",
+    "associate degree",
+    "pcl",
+    "certificate level",
+    "advanced diploma"
+   ]
+  },
+  {
+   "key": "bachelor",
+   "rank": 3,
+   "label": "Bachelor's",
+   "aliases": [
+    "bachelor",
+    "bachelors",
+    "bachelor's",
+    "b.sc",
+    "bsc",
+    "b.e.",
+    "b.e",
+    "b.tech",
+    "btech",
+    "bca",
+    "bba",
+    "b.a.",
+    "b.a",
+    "bsc.csit",
+    "bsccsit",
+    "b.s.",
+    "undergraduate",
+    "bachelor of",
+    "BE",
+    "BA",
+    "BS",
+    "MA",
+    "MS",
+    "MIT",
+    "BIT",
+    "BBS"
+   ]
+  },
+  {
+   "key": "master",
+   "rank": 4,
+   "label": "Master's",
+   "aliases": [
+    "master",
+    "masters",
+    "master's",
+    "m.sc",
+    "msc",
+    "m.tech",
+    "mtech",
+    "mca",
+    "mba",
+    "m.e.",
+    "m.a.",
+    "m.s.",
+    "postgraduate",
+    "master of",
+    "BE",
+    "BA",
+    "BS",
+    "MA",
+    "MS",
+    "MIT",
+    "BIT",
+    "BBS"
+   ]
+  },
+  {
+   "key": "phd",
+   "rank": 5,
+   "label": "Doctorate (PhD)",
+   "aliases": [
+    "phd",
+    "ph.d",
+    "ph.d.",
+    "doctorate",
+    "doctor of philosophy",
+    "doctoral"
+   ]
+  }
+ ],
+ "fields": {
+  "Computer Science": [
+   "computer science",
+   "computer application",
+   "computer applications",
+   "computer engineering",
+   "software engineering",
+   "information technology",
+   "csit",
+   "it",
+   "informatics",
+   "computing"
+  ],
+  "Data Science": [
+   "data science",
+   "statistics",
+   "mathematics",
+   "applied mathematics",
+   "analytics"
+  ],
+  "Design": [
+   "design",
+   "graphic design",
+   "fine arts",
+   "interaction design",
+   "multimedia",
+   "visual arts"
+  ],
+  "Business/Marketing": [
+   "business",
+   "marketing",
+   "management",
+   "business administration",
+   "mass communication",
+   "journalism",
+   "commerce",
+   "economics"
+  ],
+  "Engineering": [
+   "electronics",
+   "electrical",
+   "mechanical",
+   "civil engineering",
+   "engineering"
+  ]
+ },
+ "institution_words": [
+  "university",
+  "college",
+  "institute",
+  "school",
+  "academy",
+  "polytechnic",
+  "campus"
+ ]
+}

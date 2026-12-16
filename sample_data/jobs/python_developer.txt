@@ -1,0 +1,14 @@
+We are hiring a Python Developer to build backend services.
+
+Requirements:
+- Strong Python and Flask experience
+- Experience with MySQL or PostgreSQL and REST API design
+- Bachelor's degree in Computer Science or related field
+- At least 3 years of experience
+
+Preferred:
+- Docker and CI/CD experience
+- Knowledge of PyTest
+
+Responsibilities:
+- Design and maintain APIs and data pipelines

@@ -1,0 +1,14 @@
+{% extends 'base.html' %}{% from 'partials/macros.html' import score_bar, chips %}
+{% block title %}Compare candidates{% endblock %}
+{% block content %}
+<div class="page-head"><div><h1>Candidate comparison</h1><p>For <a href="{{ url_for('jobs.detail', jid=job.id) }}">{{ job.title }}</a> · highest score first. Decision support only.</p></div><a class="btn btn-light" href="{{ url_for('matching.job_results', jid=job.id) }}">Back to results</a></div>
+<div class="card"><div class="table-responsive"><table class="table align-middle"><thead><tr><th style="width:170px"></th>{% for r in results %}<th><a href="{{ url_for('candidates.detail', cid=r.candidate_id) }}">{{ r.candidate.display_name }}</a></th>{% endfor %}</tr></thead><tbody>
+ <tr><th>Final score</th>{% for r in results %}<td>{{ score_bar(r.final_score) }}</td>{% endfor %}</tr>
+ {% for label, attr in [('Skill (40%)','skill_score'),('Semantic (30%)','semantic_score'),('Experience (20%)','experience_score'),('Education (10%)','education_score')] %}<tr><th>{{ label }}</th>{% for r in results %}<td>{{ score_bar(r[attr]) }}</td>{% endfor %}</tr>{% endfor %}
+ <tr><th>Experience</th>{% for r in results %}<td>{{ (r.candidate.total_experience_years|string + ' yrs') if r.candidate.total_experience_years is not none else 'Unknown' }}</td>{% endfor %}</tr>
+ <tr><th>Education</th>{% for r in results %}<td>{{ r.candidate.highest_education|edu_label }}</td>{% endfor %}</tr>
+ <tr><th>Matched skills</th>{% for r in results %}<td>{{ chips(r.matched_skills, 'ok') }}</td>{% endfor %}</tr>
+ <tr><th>Missing required</th>{% for r in results %}<td>{{ chips(r.missing_skills, 'miss') }}{% if not r.missing_skills %}<span class="text-muted small">none</span>{% endif %}</td>{% endfor %}</tr>
+ <tr><th>Key gaps</th>{% for r in results %}<td class="small">{{ (r.gaps or [])[:3]|join('; ') or '—' }}</td>{% endfor %}</tr>
+ <tr><th></th>{% for r in results %}<td><a class="btn btn-sm btn-light" href="{{ url_for('matching.result', rid=r.id) }}">Explanation</a></td>{% endfor %}</tr></tbody></table></div></div>
+{% endblock %}

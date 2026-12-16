@@ -1,0 +1,25 @@
+Sneha Gurung
+sneha.gurung@example.com | +977 9800000004 | Kathmandu, Nepal
+
+Summary
+Data analyst with 3 years of experience turning data into dashboards and insights.
+
+Experience
+Data Analyst | InsightLabs | Mar 2022 - Present
+- Built Power BI and Tableau dashboards for sales teams
+- Wrote SQL queries, cleaned data with Python and Pandas, and ran A/B Testing analyses
+- Reported statistical findings to management
+Junior Analyst | MarketPulse | Jul 2021 - Feb 2022
+- Maintained Excel reports and performed data cleaning
+
+Education
+Bachelor of Science in Statistics - Tribhuvan University, 2021
+
+Skills
+SQL, Python, Pandas, Power BI, Tableau, Excel, Statistics, Data Visualization
+
+Certifications
+Google Data Analytics Certificate
+
+Languages
+English, Nepali

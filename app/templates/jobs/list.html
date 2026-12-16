@@ -1,0 +1,16 @@
+{% extends 'base.html' %}{% from 'partials/macros.html' import pill, empty, pager, csrf %}
+{% block title %}Jobs{% endblock %}
+{% block content %}
+<div class="page-head"><div><h1>Jobs</h1><p>{{ page.total }} vacancy(ies).</p></div><a class="btn btn-primary" href="{{ url_for('jobs.new') }}"><i class="bi bi-plus-lg me-1"></i>New job</a></div>
+<div class="card mb-3"><div class="card-body"><form method="get" class="row g-2 align-items-end">
+ <div class="col-md-5"><label class="form-label" for="q">Search</label><input class="form-control" id="q" name="q" value="{{ request.args.get('q','') }}" placeholder="Title, company or department"></div>
+ <div class="col-md-3"><label class="form-label" for="status">Status</label><select class="form-select" id="status" name="status"><option value="">All</option>{% for s in statuses %}<option value="{{ s }}" {{ 'selected' if request.args.get('status') == s }}>{{ s|title }}</option>{% endfor %}</select></div>
+ <div class="col-md-2"><label class="form-label" for="sort">Sort</label><select class="form-select" id="sort" name="sort">{% for k, v in [('newest','Newest'),('title','Title'),('deadline','Deadline')] %}<option value="{{ k }}" {{ 'selected' if sort == k }}>{{ v }}</option>{% endfor %}</select></div>
+ <div class="col-md-2 d-flex gap-2"><button class="btn btn-primary flex-fill">Filter</button><a class="btn btn-light" href="{{ url_for('jobs.index') }}">Reset</a></div></form></div></div>
+<div class="card">{% if page.items %}<div class="table-responsive"><table class="table table-hover"><thead><tr><th>Job</th><th>Status</th><th>Experience</th><th>Deadline</th><th>Matched</th><th class="text-end">Actions</th></tr></thead><tbody>
+ {% for j in page.items %}<tr><td><a class="fw-semibold" href="{{ url_for('jobs.detail', jid=j.id) }}">{{ j.title }}</a><div class="small text-muted">{{ j.company or '' }}{% if j.location %} · {{ j.location }}{% endif %}</div></td>
+ <td>{{ pill(j.status) }}</td><td>{{ (j.min_experience_years|string + '+ yrs') if j.min_experience_years else 'Not stated' }}</td><td>{{ j.deadline|dt('%d %b %Y') if j.deadline else '—' }}</td><td>{{ counts.get(j.id, 0) }}</td>
+ <td class="text-end text-nowrap"><a class="btn btn-sm btn-light" href="{{ url_for('matching.job_results', jid=j.id) }}">Matches</a> <a class="btn btn-sm btn-light" href="{{ url_for('jobs.edit', jid=j.id) }}">Edit</a>
+  <form class="d-inline" method="post" action="{{ url_for('jobs.delete', jid=j.id) }}" data-confirm="Delete '{{ j.title }}' and all its match results?">{{ csrf() }}<button class="btn btn-sm btn-outline-danger" aria-label="Delete job"><i class="bi bi-trash"></i></button></form></td></tr>{% endfor %}</tbody></table></div>{{ pager(page, 'jobs.index') }}
+ {% else %}{{ empty('briefcase','No jobs found','Create a vacancy to start matching candidates.', url_for('jobs.new'), 'Create job') }}{% endif %}</div>
+{% endblock %}

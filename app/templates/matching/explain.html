@@ -1,0 +1,20 @@
+{% extends 'base.html' %}{% from 'partials/macros.html' import score_bar, chips, pill %}
+{% block title %}Match explanation{% endblock %}
+{% block content %}
+{% set d = r.details or {} %}
+<div class="page-head"><div><h1>{{ c.display_name }} → {{ job.title }}</h1><p>Calculated {{ r.calculated_at|dt }} · algorithm {{ r.algorithm_version }} · embeddings: {{ r.model_name }}</p></div>
+ <div class="d-flex gap-2"><a class="btn btn-light" href="{{ url_for('candidates.detail', cid=c.id) }}">Candidate</a><a class="btn btn-light" href="{{ url_for('matching.job_results', jid=job.id) }}">All results</a></div></div>
+<div class="row g-3"><div class="col-lg-4"><div class="card h-100"><div class="card-body text-center"><div class="text-muted">Final match score</div><div class="big-score text-primary my-2">{{ '%.1f'|format(r.final_score) }}%</div>{{ score_bar(r.final_score) }}
+  <p class="small text-muted mt-3 mb-0">Final = 0.40×Skill + 0.30×Semantic + 0.20×Experience + 0.10×Education</p></div></div></div>
+ <div class="col-lg-8"><div class="card h-100"><div class="card-header">Component breakdown</div><div class="card-body">
+  {% for name, w, v, note in [('Skill match', 40, r.skill_score, 'Required skills matched ' ~ (d.get('skill',{}).get('matched_required',[])|length) ~ '/' ~ d.get('skill',{}).get('required_total',0)),
+     ('Semantic similarity', 30, r.semantic_score, 'Cosine ' ~ d.get('cosine') ~ ' (' ~ r.model_name ~ '); TF-IDF cosine (supporting only): ' ~ d.get('tfidf_cosine')),
+     ('Experience', 20, r.experience_score, d.get('experience',{}).get('policy','')), ('Education', 10, r.education_score, d.get('education',{}).get('policy',''))] %}
+  <div class="comp"><div class="d-flex justify-content-between"><strong>{{ name }}</strong><span>{{ '%.1f'|format(v) }} × 0.{{ w }} = <strong>{{ '%.2f'|format(v * w / 100) }}</strong></span></div>{{ score_bar(v) }}<div class="small text-muted mt-1">{{ note }}</div></div>{% endfor %}</div></div></div></div>
+<div class="row g-3 mt-0"><div class="col-lg-6"><div class="card"><div class="card-header">Strengths</div><div class="card-body"><ul class="mb-0">{% for s in r.strengths %}<li>{{ s }}</li>{% else %}<li class="text-muted">None identified.</li>{% endfor %}</ul></div></div></div>
+ <div class="col-lg-6"><div class="card"><div class="card-header">Gaps &amp; items to verify</div><div class="card-body"><ul class="mb-0">{% for s in r.gaps %}<li>{{ s }}</li>{% else %}<li class="text-muted">No gaps found.</li>{% endfor %}</ul></div></div></div></div>
+<div class="card mt-3"><div class="card-header">Skills</div><div class="card-body"><div class="mb-2"><strong>Matched:</strong> {{ chips(r.matched_skills, 'ok') }}{% if not r.matched_skills %}<span class="text-muted">none</span>{% endif %}</div>
+ <div class="mb-2"><strong>Missing required:</strong> {{ chips(r.missing_skills, 'miss') }}{% if not r.missing_skills %}<span class="text-muted">none</span>{% endif %}</div>
+ <div><strong>Related (half credit):</strong> {% for k, v in (r.related_skills or {}).items() %}<span class="chip rel">{{ k }} ~ {{ v|join(', ') }}</span>{% else %}<span class="text-muted">none</span>{% endfor %}</div></div></div>
+<div class="card mt-3"><div class="card-header">Plain-language explanation</div><div class="card-body">{{ r.explanation }}</div></div>
+{% endblock %}

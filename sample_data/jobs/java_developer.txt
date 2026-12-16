@@ -1,0 +1,10 @@
+Java Developer for our banking platform.
+
+Requirements:
+- Java and Spring Boot
+- Hibernate and MySQL
+- Bachelor's degree in Computer Engineering
+- At least 4 years of experience
+
+Preferred:
+- Microservices, Docker, JUnit

@@ -1,0 +1,21 @@
+Bikash Adhikari
+bikash.adhikari@example.com | +977 9800000005 | Biratnagar, Nepal
+
+Summary
+Java developer with 6 years of experience in enterprise back-end systems.
+
+Experience
+Senior Java Developer | FinServe Nepal | Apr 2019 - Present
+- Developed microservices with Java, Spring Boot and Hibernate
+- Maintained Oracle and MySQL databases, wrote JUnit tests, used Maven and Jenkins
+Java Developer | SoftBridge | Jan 2018 - Mar 2019
+- Built REST API services and fixed production defects
+
+Education
+Bachelor of Engineering in Computer Engineering - Purbanchal University, 2017
+
+Skills
+Java, Spring Boot, Hibernate, MySQL, Oracle, JUnit, Maven, Git, REST API, Microservices
+
+Languages
+English, Nepali, Maithili

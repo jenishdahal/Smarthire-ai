@@ -1,0 +1,20 @@
+Mina Thapa
+mina.thapa@example.com | +977 9800000002 | Lalitpur, Nepal
+
+Summary
+Junior Python developer who recently completed a master's degree and one internship.
+
+Experience
+Python Developer Intern | DataBridge | Mar 2024 - Feb 2025
+- Wrote scripts in Python and Pandas to clean customer data
+- Built a small Flask dashboard
+
+Education
+Master of Computer Application - Purbanchal University, 2024
+Bachelor in Information Technology - Pokhara University, 2021
+
+Skills
+Python, Flask, Pandas, SQL, Git, HTML, CSS
+
+Languages
+English, Nepali

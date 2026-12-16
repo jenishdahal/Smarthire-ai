@@ -1,0 +1,22 @@
+Rohan Karki
+rohan.karki@example.com | +977 9800000003 | Pokhara, Nepal
+
+Summary
+Front-end focused web developer with 4 years of experience shipping responsive websites.
+
+Experience
+Web Developer | PixelWorks | Feb 2021 - Present
+- Built responsive interfaces with React, JavaScript, HTML5 and CSS3
+- Integrated REST APIs and used Git for version control
+- Styled applications with Bootstrap and Tailwind CSS
+Junior Web Developer | BrightWeb | Jan 2020 - Jan 2021
+- Developed WordPress and jQuery websites
+
+Education
+Bachelor of Science in Computer Science - Tribhuvan University, 2019
+
+Skills
+JavaScript, React, HTML, CSS, Bootstrap, Tailwind CSS, jQuery, Node.js, Git, Figma
+
+Languages
+English, Nepali

@@ -1,0 +1,21 @@
+{% extends 'base.html' %}{% from 'partials/macros.html' import field %}
+{% block title %}{{ 'Edit job' if job else 'New job' }}{% endblock %}
+{% block content %}
+<div class="page-head"><div><h1>{{ 'Edit ' ~ job.title if job else 'Create job' }}</h1><p>Paste the description, run the analysis, then edit the extracted requirements before saving.</p></div></div>
+<form method="post" novalidate data-loading="Saving...">{{ form.hidden_tag() }}
+<div class="row g-3"><div class="col-lg-7"><div class="card mb-3"><div class="card-header">Details</div><div class="card-body">
+  <div class="row"><div class="col-md-6">{{ field(form.title) }}</div><div class="col-md-6">{{ field(form.company) }}</div><div class="col-md-6">{{ field(form.department) }}</div><div class="col-md-6">{{ field(form.location) }}</div></div>
+  {{ field(form.description, rows=11) }}
+  <button type="button" class="btn btn-outline-primary" id="analyzeBtn" data-url="{{ url_for('jobs.analyze') }}"><i class="bi bi-magic me-1"></i>Analyze description</button>
+  <div id="analysisOut" class="mt-3" aria-live="polite"></div></div></div>
+ <div class="card"><div class="card-header">Listing</div><div class="card-body"><div class="row">
+  <div class="col-md-4">{{ field(form.employment_type) }}</div><div class="col-md-4">{{ field(form.salary_range) }}</div><div class="col-md-4">{{ field(form.vacancies) }}</div>
+  <div class="col-md-6">{{ field(form.deadline) }}</div><div class="col-md-6">{{ field(form.status) }}</div></div></div></div></div>
+ <div class="col-lg-5"><div class="card"><div class="card-header">Requirements <span class="pill pill-purple">editable</span></div><div class="card-body">
+  {{ field(form.required_skills, hint='Mandatory skills used for scoring and "missing skills".', rows=3) }}
+  {{ field(form.preferred_skills, rows=3) }}
+  <div class="row"><div class="col-6">{{ field(form.min_experience_years, hint='Leave empty if not required.') }}</div><div class="col-6">{{ field(form.required_education_level) }}</div></div>
+  {{ field(form.required_education_field) }}{{ field(form.required_certifications, rows=2) }}</div></div></div></div>
+<div class="d-flex gap-2 mt-3"><button class="btn btn-primary" type="submit"><i class="bi bi-check2 me-1"></i>Save job</button><a class="btn btn-light" href="{{ url_for('jobs.index') }}">Cancel</a></div></form>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/jobform.js') }}"></script>{% endblock %}

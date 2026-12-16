@@ -1,0 +1,19 @@
+Laura Mitchell
+laura.mitchell@example.com | +44 20 7946 0008 | London, UK
+
+Summary
+Full-stack developer working with Python, Django and React.
+
+Experience
+Full Stack Developer | Northwind Digital | Sep 2022 - Present
+- Built Django back-ends and React front-ends, deployed on AWS with Docker
+- Wrote REST API endpoints and PostgreSQL queries
+
+Education
+Bachelor of Science in Computer Science - University of Leeds, 2022
+
+Skills
+Python, Django, React, JavaScript, PostgreSQL, Docker, AWS, REST API, Git, HTML, CSS
+
+Languages
+English, French

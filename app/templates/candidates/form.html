@@ -1,0 +1,16 @@
+{% extends 'base.html' %}{% from 'partials/macros.html' import field %}
+{% block title %}{{ 'Review & edit' if candidate else 'Add candidate' }}{% endblock %}
+{% block content %}
+<div class="page-head"><div><h1>{{ 'Review & edit ' ~ candidate.display_name if candidate else 'Add candidate manually' }}</h1><p>Saving marks the data as verified by a recruiter. Leave unknown fields empty - nothing is guessed.</p></div></div>
+<form method="post" novalidate data-loading="Saving...">{{ form.hidden_tag() }}
+<div class="row g-3"><div class="col-lg-6"><div class="card h-100"><div class="card-header">Basics</div><div class="card-body">
+  {{ field(form.full_name) }}{{ field(form.email) }}{{ field(form.phone) }}{{ field(form.location) }}
+  <div class="row"><div class="col-6">{{ field(form.total_experience_years) }}</div><div class="col-6">{{ field(form.highest_education) }}</div></div>
+  {{ field(form.review_status) }}{{ field(form.summary, rows=4) }}</div></div></div>
+ <div class="col-lg-6"><div class="card h-100"><div class="card-header">Qualifications</div><div class="card-body">
+  {{ field(form.skills, hint='Aliases are normalised (e.g. "py" → Python).', rows=3) }}
+  {{ field(form.education_text, rows=3) }}{{ field(form.experience_text, rows=4) }}{{ field(form.certifications, rows=2) }}{{ field(form.languages) }}</div></div></div></div>
+<div class="d-flex gap-2 mt-3"><button class="btn btn-primary" type="submit"><i class="bi bi-check2 me-1"></i>Save candidate</button>
+ <a class="btn btn-light" href="{{ url_for('candidates.detail', cid=candidate.id) if candidate else url_for('candidates.index') }}">Cancel</a></div>
+</form>
+{% endblock %}

@@ -1,0 +1,8 @@
+{% extends 'base.html' %}
+{% block title %}Settings & system{% endblock %}
+{% block content %}
+<div class="page-head"><div><h1>Settings &amp; system information</h1><p>Read-only view of the running configuration. Change values in the <code>.env</code> file and restart.</p></div></div>
+<div class="row g-3"><div class="col-lg-7"><div class="card"><div class="card-header">Configuration</div><table class="table mb-0"><tbody>{% for k, v in info.items() %}<tr><th class="text-muted fw-normal" style="width:40%">{{ k }}</th><td class="text-break">{{ v }}</td></tr>{% endfor %}</tbody></table></div></div>
+ <div class="col-lg-5"><div class="card mb-3"><div class="card-header">Records</div><table class="table mb-0"><tbody>{% for k, v in counts.items() %}<tr><th class="text-muted fw-normal">{{ k }}</th><td>{{ v }}</td></tr>{% endfor %}</tbody></table></div>
+ <div class="card"><div class="card-header">Data retention &amp; deletion</div><div class="card-body small">Deleting a candidate permanently removes their record, match results and stored resume file. Resumes are kept only while the candidate exists. Activity-log rows are retained for auditing and should be purged per your organisation's policy. Candidate data is never sent to an external LLM unless a provider is configured, and even then contact details are removed.</div></div></div></div>
+{% endblock %}
