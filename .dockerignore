@@ -6,3 +6,5 @@ instance/*.db
 .env
 .git
 *.zip
+data/raw/
+data/processed/

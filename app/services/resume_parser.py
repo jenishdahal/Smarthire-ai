@@ -8,9 +8,11 @@ import logging
 import re
 from datetime import date
 
+from .cleaning import normalize_text
 from .dictionary import clean_token
 
 log = logging.getLogger(__name__)
+MAX_PDF_PAGES = 30
 
 MONTHS = {m: i for i, m in enumerate(
     ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"], 1)}
@@ -19,7 +21,7 @@ _DATE = rf"(?:{_MON}\s+)?(?:19|20)\d{{2}}"
 RANGE_RE = re.compile(rf"(?P<s>{_DATE})\s*(?:-|–|—|to|until)\s*(?P<e>{_DATE}|present|current|now|ongoing|till date|today)", re.I)
 EMAIL_RE = re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}")
 PHONE_RE = re.compile(r"(?<![\w.])(\+?\d[\d\s().-]{7,18}\d)(?![\w])")
-YEARS_STATED_RE = re.compile(r"(\d+(?:\.\d+)?)\s*\+?\s*(?:years?|yrs?)(?:\s+of)?\s+(?:professional\s+|relevant\s+|work\s+|industry\s+)?experience", re.I)
+YEARS_STATED_RE = re.compile(r"(\d+(?:\.\d+)?)\s*\+?\s*(?:years?|yrs?)['’]?(?:\s+of)?\s+(?:professional\s+|relevant\s+|work\s+|industry\s+)?experience", re.I)
 BULLET_RE = re.compile(r"^\s*[•\-\*▪●◦·–]\s*")
 
 SECTION_ALIASES = {
@@ -65,9 +67,9 @@ class ExtractionError(Exception):
 def extract_text(path: str, ext: str) -> str:
     ext = ext.lower().lstrip(".")
     if ext == "pdf":
-        return _extract_pdf(path)
+        return normalize_text(_extract_pdf(path))
     if ext == "docx":
-        return _extract_docx(path)
+        return normalize_text(_extract_docx(path))
     raise ExtractionError("Unsupported file type")
 
 
@@ -83,6 +85,8 @@ def _extract_pdf(path):
     try:
         if doc.needs_pass:
             raise ExtractionError("PDF is password protected")
+        if doc.page_count > MAX_PDF_PAGES:
+            raise ExtractionError(f"PDF has more than {MAX_PDF_PAGES} pages; this does not look like a resume.")
         pages = [p.get_text("text") for p in doc]
     finally:
         doc.close()

@@ -6,7 +6,7 @@ from flask_login import current_user, login_required
 
 from ..extensions import db
 from ..models import Candidate, Job, MatchResult, MatchRun
-from ..services.access import candidate_or_404, job_or_404, visible_candidates, visible_jobs
+from ..services.access import candidate_or_404, job_or_404, visible_candidates, visible_jobs, visible_matches
 from ..utils.audit import log_activity
 from . import service
 
@@ -25,7 +25,7 @@ def index():
     if not current_user.is_admin:
         runs = runs.filter(MatchRun.user_id == current_user.id)
     return render_template("matching/index.html", jobs=jobs, runs=runs.order_by(MatchRun.created_at.desc()).limit(10).all(),
-                           counts={j.id: j.matches.count() for j in jobs})
+                           counts={j.id: visible_matches(j).count() for j in jobs})
 
 
 def _results(job, min_score=0):

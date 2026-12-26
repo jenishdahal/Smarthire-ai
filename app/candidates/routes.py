@@ -55,6 +55,10 @@ def index():
 
 
 def _fill_related(c: Candidate, form: CandidateForm):
+    # The form shows only some columns. Remember the hidden ones so unchanged rows keep them.
+    old_exp = {(e.title or "", e.employer or "", e.start_date or "", e.end_date or ""): (e.years, e.description)
+               for e in c.experience}
+    old_level = {(e.degree or "", e.field or "", e.institution or "", e.year or ""): e.level for e in c.education}
     c.education.clear(); c.experience.clear(); c.certifications.clear(); c.languages.clear()
     db.session.flush()
     ed = edu_dict()
@@ -63,15 +67,18 @@ def _fill_related(c: Candidate, form: CandidateForm):
         if not any(parts):
             continue
         parts += [""] * (4 - len(parts))
-        c.education.append(Education(degree=parts[0][:200] or None, level=ed.detect_level(parts[0]), field=parts[1][:200] or None,
+        level = old_level.get(tuple(parts[:4])) or ed.detect_level(parts[0])
+        c.education.append(Education(degree=parts[0][:200] or None, level=level, field=parts[1][:200] or None,
                                      institution=parts[2][:200] or None, year=parts[3][:20] or None))
     for line in (form.experience_text.data or "").splitlines():
         parts = [p.strip() for p in line.split("|")]
         if not any(parts):
             continue
         parts += [""] * (4 - len(parts))
+        years, description = old_exp.get(tuple(parts[:4]), (None, None))
         c.experience.append(Experience(title=parts[0][:200] or None, employer=parts[1][:200] or None,
-                                       start_date=parts[2][:30] or None, end_date=parts[3][:30] or None))
+                                       start_date=parts[2][:30] or None, end_date=parts[3][:30] or None,
+                                       years=years, description=description))
     for line in (form.certifications.data or "").splitlines():
         if line.strip():
             c.certifications.append(Certification(name=line.strip()[:250]))
