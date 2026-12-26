@@ -105,6 +105,8 @@ def run(backend):
         "Hybrid, proposal weights": table([p @ np.array(FIXED) for p in parts]),
         "Hybrid, tuned weights": table([p @ w for p, w in zip(parts, chosen)]),
     }
+    # Ignores the resume: every resume gets the order the humans preferred on the other resumes.
+    results["Same order for everyone"] = table([-np.delete(human, i, axis=0).mean(axis=0) for i in range(len(labelled))])
     rng = np.random.default_rng(0)
     results["Random order"] = np.mean(
         [table([rng.permutation(5).astype(float) for _ in labelled]) for _ in range(1000)], axis=0)
@@ -145,6 +147,9 @@ def main():
     lines += [
         "", "An interval that includes 0 means this data cannot tell the two methods apart.", "",
         "## Limits", "",
+        "- **Same order for everyone** does not read the resume. When it scores higher than a method, the human "
+        "ranks mostly reflect a general preference between the 5 vacancies, not the fit of each resume. "
+        "This data then cannot show that any method matches candidates well.",
         f"- The two annotators agree weakly with each other (Spearman {agreement[0]:.2f}; same first choice for "
         f"{agreement[1]:.0%} of resumes), so no method can be validated strongly on these labels.",
         "- The data is small, covers only software developer roles and uses 5 vacancies.",
