@@ -9,6 +9,7 @@ SmartHire AI parses PDF/DOCX resumes into structured profiles, analyses job desc
 > * No language model is trained here. Pretrained components are used: spaCy (`en_core_web_sm`), Sentence-BERT (`all-MiniLM-L6-v2`), scikit-learn TF-IDF.
 > * Scores are estimates from job-related qualifications (skills, semantics, experience, education). Names, photos, gender, age, contact data and location are **never** used.
 > * The numbers in `docs/evaluation_report.md` come from a **fictional, clean, synthetic** dataset with author-defined labels. They are a sanity check, **not** real-world accuracy.
+> * On human-ranked public data, the hybrid score with the proposal weights has **not** beaten TF-IDF. See `docs/EVALUATION_offline.md` and `data/README.md`.
 > * Scanned (image-only) PDFs are flagged **OCR required**; this project does not perform OCR.
 
 ## 1. Features
@@ -87,7 +88,7 @@ pip install -r requirements.txt
 python -m spacy download en_core_web_sm
 Copy-Item .env.example .env
 python -c "import secrets; print(secrets.token_hex(32))"   # paste into SECRET_KEY in .env
-notepad .env                                                # set SECRET_KEY and MYSQL_PASSWORD
+notepad .env                                                # set SECRET_KEY; uncomment the MYSQL_* lines and set MYSQL_PASSWORD
 ```
 
 ### 4.4 Create the schema
@@ -126,6 +127,8 @@ Open http://127.0.0.1:5000 and sign in.
 pytest                                   # automated test-suite
 python scripts/evaluate.py               # writes docs/evaluation_report.md
 python scripts/evaluate.py --backend sbert   # same, with the real Sentence-BERT model (internet needed first time)
+python scripts/prepare_data.py               # download and clean the public dataset (needs git and internet)
+python scripts/evaluate_public.py --backend sbert   # compare with TF-IDF, writes docs/EVALUATION_sbert.md
 ```
 
 ## 5. Docker

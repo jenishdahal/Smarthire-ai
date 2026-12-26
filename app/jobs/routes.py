@@ -3,9 +3,9 @@ from flask_login import current_user, login_required
 from sqlalchemy import func
 
 from ..extensions import db
-from ..models import Job, MatchResult
+from ..models import Candidate, Job, MatchResult
 from ..models.job import JOB_STATUSES
-from ..services.access import job_or_404, visible_jobs
+from ..services.access import job_or_404, visible_candidates, visible_jobs, visible_matches
 from ..services.dictionary import edu_dict, skills_dict
 from ..services.job_analyzer import analyze_job
 from ..utils.audit import log_activity
@@ -53,7 +53,8 @@ def index():
     q = q.order_by(SORTS.get(sort, SORTS["newest"]), Job.id.desc())
     page = paginate(q, default=current_app.config["PAGE_SIZE"])
     counts = dict(db.session.query(MatchResult.job_id, func.count(MatchResult.id)).filter(
-        MatchResult.job_id.in_([j.id for j in page.items] or [0])).group_by(MatchResult.job_id).all())
+        MatchResult.job_id.in_([j.id for j in page.items] or [0]),
+        MatchResult.candidate_id.in_(visible_candidates().with_entities(Candidate.id))).group_by(MatchResult.job_id).all())
     return render_template("jobs/list.html", page=page, counts=counts, statuses=JOB_STATUSES, sort=sort)
 
 
@@ -89,8 +90,9 @@ def new():
 @login_required
 def detail(jid):
     job = job_or_404(jid)
-    n = job.matches.count()
-    top = job.matches.order_by(MatchResult.final_score.desc()).limit(5).all()
+    matches = visible_matches(job)
+    n = matches.count()
+    top = matches.order_by(MatchResult.final_score.desc()).limit(5).all()
     return render_template("jobs/detail.html", job=job, n_matches=n, top=top)
 
 

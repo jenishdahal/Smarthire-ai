@@ -25,6 +25,10 @@ def role_required(*roles):
 admin_required = role_required("admin")
 
 
+MAX_DOCX_UNZIPPED = 20 * 1024 * 1024
+MAX_DOCX_XML = 2 * 1024 * 1024
+
+
 class UploadError(Exception):
     pass
 
@@ -57,6 +61,9 @@ def validate_upload(file_storage):
             with zipfile.ZipFile(io.BytesIO(data)) as z:
                 if "word/document.xml" not in z.namelist():
                     raise UploadError("File is not a valid DOCX document.")
+                if (sum(i.file_size for i in z.infolist()) > MAX_DOCX_UNZIPPED
+                        or z.getinfo("word/document.xml").file_size > MAX_DOCX_XML):
+                    raise UploadError("DOCX content is too large once unzipped to be a resume.")
         except zipfile.BadZipFile:
             raise UploadError("DOCX file is corrupted.")
     return ext, data

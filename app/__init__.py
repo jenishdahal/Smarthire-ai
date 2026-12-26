@@ -5,7 +5,7 @@ from datetime import date, datetime
 from flask import Flask, render_template, request, jsonify
 from flask_wtf.csrf import CSRFError
 
-from .config import Config
+from .config import Config, secret_key_problem
 from .extensions import csrf, db, limiter, login_manager, migrate
 
 
@@ -18,6 +18,12 @@ def create_app(config_object=None):
     if not app.config.get("TESTING") and not app.config.get("SECRET_KEY_FROM_ENV"):
         app.logger.warning("SECRET_KEY is not set; using a random per-run key (sessions reset on restart). "
                            "Set SECRET_KEY in .env.")
+    if app.config.get("SECRET_KEY_FROM_ENV") and not app.config.get("TESTING"):
+        problem = secret_key_problem(app.config["SECRET_KEY"])
+        if problem:
+            raise RuntimeError(f"Unsafe SECRET_KEY: {problem}. Generate a new one with: "
+                               'python -c "import secrets; print(secrets.token_hex(32))"')
+    os.makedirs(app.instance_path, exist_ok=True)  # the default SQLite database lives here
     os.makedirs(app.config["UPLOAD_FOLDER"], exist_ok=True)
 
     db.init_app(app)

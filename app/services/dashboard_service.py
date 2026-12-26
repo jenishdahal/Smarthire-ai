@@ -34,7 +34,7 @@ def build_dashboard(user):
     # job-wise stats
     job_rows = (db.session.query(Job.id, Job.title, func.count(MatchResult.id), func.avg(MatchResult.final_score),
                                  func.sum(case((MatchResult.final_score >= 70, 1), else_=0)))
-                .outerjoin(MatchResult, MatchResult.job_id == Job.id)
+                .outerjoin(MatchResult, (MatchResult.job_id == Job.id) & MatchResult.candidate_id.in_(cand_ids))
                 .filter(Job.id.in_(job_ids)).group_by(Job.id, Job.title).order_by(Job.id.desc()).limit(8).all())
     job_stats = [{"id": r[0], "title": r[1], "matched": r[2], "avg": round(r[3], 1) if r[3] is not None else None,
                   "strong": int(r[4] or 0)} for r in job_rows]

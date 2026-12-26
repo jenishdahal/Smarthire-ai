@@ -1,4 +1,5 @@
 """Environment-driven configuration. No secrets are stored in source control."""
+import hashlib
 import os
 import secrets
 from pathlib import Path
@@ -23,6 +24,20 @@ def _database_uri():
         return f"mysql+pymysql://{quote_plus(user)}:{quote_plus(pwd)}@{host}:{port}/{db}?charset=utf8mb4"
     # Development-only convenience when MySQL is not configured.
     return "sqlite:///" + str(BASE_DIR / "instance" / "smarthire_dev.db")
+
+
+# SHA-256 of a key that was once committed in .env.example. It is public, so it must never be used again.
+_LEAKED_KEY_HASHES = {"bc41e52601240a13eb41b05792aa638a205415208f670b98f0bf5c323c3af40e"}
+_PLACEHOLDER_KEYS = {"change-me", "changeme", "secret", "your-secret-key"}
+
+
+def secret_key_problem(key):
+    """Why a configured SECRET_KEY is unsafe, or None if it is acceptable."""
+    if hashlib.sha256(key.encode()).hexdigest() in _LEAKED_KEY_HASHES:
+        return "it was published in the repository"
+    if key.lower() in _PLACEHOLDER_KEYS or len(key) < 32:
+        return "it is a placeholder or shorter than 32 characters"
+    return None
 
 
 class Config:

@@ -1,0 +1,40 @@
+name: tests
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+      - run: pip install torch --index-url https://download.pytorch.org/whl/cpu
+      - run: pip install -r requirements.txt
+      - run: python -m spacy download en_core_web_sm
+      - run: python -m pytest -q
+      - name: Fresh setup works
+        run: |
+          cp .env.example .env
+          flask --app run.py db upgrade
+          flask --app run.py seed-demo
+  evaluate:
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+      - run: pip install torch --index-url https://download.pytorch.org/whl/cpu
+      - run: pip install -r requirements.txt
+      - run: python scripts/prepare_data.py
+      - run: python scripts/evaluate_public.py --backend sbert
+      - run: cat docs/EVALUATION_sbert.md >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: evaluation-sbert
+          path: docs/EVALUATION_sbert.md

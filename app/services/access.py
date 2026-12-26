@@ -3,7 +3,7 @@ from flask import abort
 from flask_login import current_user
 
 from ..extensions import db
-from ..models import Candidate, Job
+from ..models import Candidate, Job, MatchResult
 
 
 def visible_candidates(user=None):
@@ -16,6 +16,12 @@ def visible_jobs(user=None):
     user = user or current_user
     q = Job.query
     return q if user.is_admin else q.filter(Job.owner_id == user.id)
+
+
+def visible_matches(job, user=None):
+    """Match results of a job, limited to candidates the user is allowed to see."""
+    ids = visible_candidates(user).with_entities(Candidate.id)
+    return MatchResult.query.filter(MatchResult.job_id == job.id, MatchResult.candidate_id.in_(ids))
 
 
 def candidate_or_404(cid, user=None):
