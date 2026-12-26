@@ -1,5 +1,5 @@
 # SmartHire AI
-**Agentic AI-Powered Intelligent Resume Screening and Job Matching System Using Natural Language Processing**
+**AI-Based Resume Recommendation and Intelligent Job Matching System Using NLP**
 
 MCA final-year project · Genish Dahal · Gomendra Multiple College · Purbanchal University
 
@@ -10,6 +10,7 @@ SmartHire AI parses PDF/DOCX resumes into structured profiles, analyses job desc
 > * Scores are estimates from job-related qualifications (skills, semantics, experience, education). Names, photos, gender, age, contact data and location are **never** used.
 > * The numbers in `docs/evaluation_report.md` come from a **fictional, clean, synthetic** dataset with author-defined labels. They are a sanity check, **not** real-world accuracy.
 > * On human-ranked public data, the hybrid score with the proposal weights has **not** beaten TF-IDF. See `docs/EVALUATION_offline.md` and `data/README.md`.
+> * `docs/evaluation_report.md` was generated with the hashing fallback, **not** Sentence-BERT.
 > * Scanned (image-only) PDFs are flagged **OCR required**; this project does not perform OCR.
 
 ## 1. Features
@@ -28,9 +29,9 @@ SmartHire AI parses PDF/DOCX resumes into structured profiles, analyses job desc
 
 ### Matching policy (documented, deterministic)
 * **Skill** - aliases normalised (`py`→Python). `required_coverage = (matched + 0.5·related)/n_required`; with preferred skills: `100·(0.8·required + 0.2·preferred)`. A *related* skill (same configured family, e.g. Flask~Django) earns half credit. A job listing no skills scores a neutral 50 (flagged).
-* **Semantic** - cosine similarity of Sentence-BERT embeddings of the job text vs. the candidate's job-relevant text, `100·clip((cos−0.10)/0.60, 0, 1)`; negative/NaN handled safely; embeddings cached in the database.
-* **Experience** - no minimum → 100; candidate ≥ minimum → 100; below → proportional; **unknown → 40 (conservative, flagged)**.
-* **Education** - none required → 100; meets/exceeds → 100; one level below 60; two below 30; unknown **30** (flagged); a stated field of study not found caps the score at 70.
+* **Semantic** - cosine similarity of Sentence-BERT embeddings of the job text vs. the candidate's job-relevant text, `100·clip((cos−0.10)/0.90, 0, 1)`; negative/NaN handled safely; embeddings cached in the database.
+* **Experience** - no minimum → 100; candidate ≥ minimum → 100; below → proportional; **unknown → not scored (flagged)**.
+* **Education** - none required → 100; meets/exceeds → 100; one level below 60; two below 30; unknown is **not scored** (flagged); a stated field of study not found caps the score at 70.
 
 ## 2. Architecture
 ```
@@ -181,3 +182,6 @@ docs/           evaluation_report.md        Dockerfile · docker-compose.yml · 
 
 ## 10. Known limitations
 Parsing is heuristic and tuned on clean English resumes; unusual layouts need review (confidence badges help). No OCR. Skill dictionary covers ~116 skills - extend `config/skills.json`. Matching weights/thresholds are fixed by the project specification and may need tuning. Single-language (English). Not load-tested. MySQL was not available in the build sandbox: the schema and migration were generated and verified on SQLite; MySQL setup follows standard SQLAlchemy/PyMySQL practice but should be confirmed on your machine.
+
+## 11. Labelled evaluation and data protection
+See `docs/RATING_GUIDE.md` (how to label resume-job pairs and evaluate them) and `docs/DATA_PROTECTION.md`.
