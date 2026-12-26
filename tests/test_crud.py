@@ -1,4 +1,3 @@
-from datetime import date, timedelta
 
 import pytest
 from sqlalchemy.exc import IntegrityError, SQLAlchemyError

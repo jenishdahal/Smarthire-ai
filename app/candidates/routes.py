@@ -1,5 +1,3 @@
-import io
-import os
 
 from flask import (Blueprint, abort, current_app, flash, redirect, render_template, request, send_file, url_for)
 from flask_login import current_user, login_required

@@ -1,5 +1,4 @@
 import io
-import os
 import sys
 from pathlib import Path
 
@@ -11,7 +10,6 @@ from app.config import TestingConfig  # noqa: E402
 from app.extensions import db  # noqa: E402
 from app.models import User  # noqa: E402
 from app.services import seed as seed_mod  # noqa: E402
-from app.services.sample_content import RESUMES  # noqa: E402
 
 
 from flask.testing import FlaskClient  # noqa: E402

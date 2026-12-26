@@ -9,9 +9,13 @@ from werkzeug.datastructures import FileStorage
 from app import create_app
 from app.config import TestingConfig, secret_key_problem
 from app.extensions import db
+from app.matching import engine
+from app.matching.routes import _csv_safe
+from app.matching.service import match_job
 from app.models import Candidate, Education, Experience, Job, MatchResult
 from app.services.cleaning import normalize_text, remove_contact_details
 from app.services.dictionary import edu_dict, skills_dict
+from app.services.job_analyzer import analyze_job
 from app.services.resume_parser import parse_resume
 from app.utils.security import UploadError, validate_upload
 from conftest import docx_bytes, login
@@ -91,3 +95,35 @@ def test_cleaning():
 def test_years_with_apostrophe_are_read(app):
     parsed = parse_resume("Jane Doe\n4 years’ experience in Java", skills_dict(), edu_dict())
     assert parsed["total_experience_years"] == 4.0
+
+
+def test_numeric_dates_are_read(app):
+    text = "Jane Doe\nExperience\nDeveloper | Acme | 01/2021 - 06/2022\nAnalyst | Beta | 2018-01 to 2020-01"
+    parsed = parse_resume(text, skills_dict(), edu_dict())
+    assert len(parsed["experience"]) == 2
+    assert 3.3 <= parsed["total_experience_years"] <= 3.5
+
+
+def test_degree_field_is_not_a_skill(app):
+    result = analyze_job("Requirements:\nBachelor's degree in Statistics.\nStrong SQL.", skills_dict(), edu_dict())
+    assert "Statistics" not in result["required_skills"] and "SQL" in result["required_skills"]
+
+
+def test_csv_formula_cells_are_escaped():
+    assert _csv_safe("=1+1") == "'=1+1" and _csv_safe("Python") == "Python" and _csv_safe(-1) == -1
+
+
+def test_unknown_experience_is_not_penalised():
+    job = engine.JobSpec(required_skills=["Python"], min_experience_years=3)
+    result = engine.score_pair(job, engine.CandidateSpec(skills=["Python"]), cosine=1.0)
+    assert result["final_score"] == 100.0 and result["details"]["experience"]["unknown"]
+
+
+def test_admin_run_scores_only_the_job_owners_candidates(app, recruiter, other_recruiter):
+    job = Job(owner_id=recruiter.id, title="Developer", description="Python developer", status="active")
+    mine = Candidate(owner_id=recruiter.id, full_name="Mine", processing_status="manual")
+    theirs = Candidate(owner_id=other_recruiter.id, full_name="Theirs", processing_status="manual")
+    db.session.add_all([job, mine, theirs])
+    db.session.commit()
+    rows = match_job(job, [mine, theirs])
+    assert [r.candidate_id for r in rows] == [mine.id]

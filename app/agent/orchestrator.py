@@ -266,7 +266,7 @@ def local_agent(user, message, ctx):
             if not j:
                 return finish(_need("which job the candidate pool is for"))
             ctx["job_id"] = j.id
-            req = run.call("analyze_job_requirements", job_id=j.id)
+            run.call("analyze_job_requirements", job_id=j.id)
             res = run.call("rank_candidates", job_id=j.id, top_n=50)
             rows = res["results"]
             if not rows:

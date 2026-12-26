@@ -3,7 +3,6 @@ certifications. Rules are conservative: a skill is only 'required' when the text
 (requirement section or explicit cue). Everything is returned with evidence and is editable."""
 import re
 
-from .dictionary import clean_token
 
 REQ_HEAD = re.compile(r"^(?:key\s+)?(requirements?|required(?:\s+(?:skills|qualifications))?|qualifications?|must[- ]have|what you(?:'|’)ll need|"
                       r"what we(?:'|’)re looking for|minimum qualifications|essential(?:\s+skills)?|skills(?:\s+required)?)\s*:?$", re.I)
@@ -33,6 +32,15 @@ def _split_sections(lines):
     return buckets
 
 
+DEGREE_PHRASE = re.compile(r"\b(?:bachelor|master|degree|diploma|ph\.?d)(?:'s|’s)?(?:\s+degree)?\s+(?:in|of)\s+"
+                           r"[^.;\n]*?(?=$|[.;\n]|\bwith\b|\bplus\b|\bexperience\b)", re.I)
+
+
+def _without_degree(line):
+    """A field of study ("degree in Statistics") is not a required skill."""
+    return DEGREE_PHRASE.sub(" ", line)
+
+
 def analyze_job(description: str, skill_dict, edu_dict, title: str = ""):
     desc = description or ""
     lines = desc.replace("\r", "\n").split("\n")
@@ -47,14 +55,14 @@ def analyze_job(description: str, skill_dict, edu_dict, title: str = ""):
     # 1) requirement / preferred sections
     for l in sec["required"]:
         pref_line = bool(PREF_CUE.search(l))
-        for sk in skill_dict.extract(l, strict_text=l):
+        for sk in skill_dict.extract(_without_degree(l), strict_text=_without_degree(l)):
             add(preferred if pref_line else required, sk, f"'{l[:110]}'")
     for l in sec["preferred"]:
-        for sk in skill_dict.extract(l, strict_text=l):
+        for sk in skill_dict.extract(_without_degree(l), strict_text=_without_degree(l)):
             add(preferred, sk, f"preferred section: '{l[:110]}'")
     # 2) any other line: only explicit cues promote a skill; otherwise it is merely 'mentioned' (preferred, not mandatory)
     for l in sec["unlabeled"] + sec["other"]:
-        for sk in skill_dict.extract(l, strict_text=""):
+        for sk in skill_dict.extract(_without_degree(l), strict_text=""):
             if PREF_CUE.search(l):
                 add(preferred, sk, f"'{l[:110]}'")
             elif sec["required"] == [] and REQ_CUE.search(l) and l in sec["unlabeled"]:
