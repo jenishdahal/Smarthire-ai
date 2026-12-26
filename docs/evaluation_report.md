@@ -26,14 +26,14 @@ Skill extraction vs. listed skills: precision **0.89**, recall **1.00**
 
 | Job | Top-ranked candidate | Score | Consistent re-run | P@1 | P@3 | R@3 | Runtime (ms, 8 candidates) |
 |---|---|---|---|---|---|---|---|
-| Python Developer | Aarav Sharma | 96.5 | yes | 1.00 | 0.67 | 0.67 | 45 |
-| Web Developer | Rohan Karki | 93.9 | yes | 1.00 | 0.67 | 1.00 | 12 |
-| Data Analyst | Sneha Gurung | 96.5 | yes | 1.00 | 0.33 | 1.00 | 12 |
-| Java Developer | Bikash Adhikari | 91.4 | yes | 1.00 | 0.33 | 1.00 | 12 |
-| UI/UX Designer | Priya Singh | 97.6 | yes | 1.00 | 0.33 | 1.00 | 12 |
-| Digital Marketing Specialist | Daniel Foster | 100.0 | yes | 1.00 | 0.33 | 1.00 | 12 |
+| Python Developer | Aarav Sharma | 87.6 | yes | 1.00 | 0.67 | 0.67 | 41 |
+| Web Developer | Rohan Karki | 86.0 | yes | 1.00 | 0.67 | 1.00 | 13 |
+| Data Analyst | Sneha Gurung | 87.2 | yes | 1.00 | 0.33 | 1.00 | 12 |
+| Java Developer | Bikash Adhikari | 83.3 | yes | 1.00 | 0.33 | 1.00 | 12 |
+| UI/UX Designer | Priya Singh | 88.4 | yes | 1.00 | 0.33 | 1.00 | 12 |
+| Digital Marketing Specialist | Daniel Foster | 93.5 | yes | 1.00 | 0.33 | 1.00 | 12 |
 
 Mean P@1 **1.00**, mean P@3 **0.44**, mean R@3 **0.94** (P@3 is capped below 1 when a job has fewer than 3 relevant candidates).
 
-Match score summary over 48 pairs: min 13.4, mean 45.0, max 100.0.
-Runtime per job ranking (8 candidates, warm cache after first): mean 18 ms, max 45 ms.
+Match score summary over 48 pairs: min 13.3, mean 42.5, max 93.5.
+Runtime per job ranking (8 candidates, warm cache after first): mean 17 ms, max 41 ms.

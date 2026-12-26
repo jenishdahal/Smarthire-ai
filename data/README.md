@@ -22,9 +22,9 @@ The files are **not** copied into this repository. `python scripts/prepare_data.
 1. Extract text from DOCX.
 2. Unicode NFKC, remove control characters, collapse spaces, wrap very long lines, cap the length.
 3. Remove e-mail addresses, links, phone numbers and anonymisation masks.
-4. Detect exact duplicates (none found at this commit).
-5. Parse each resume and map skill names to the names in `config/skills.json`.
-6. Write `data/processed/resumes.jsonl`, `vacancies.jsonl` and `summary.json`.
+4. Detect exact and near duplicates (character n-gram cosine of at least 0.95). Labelled resumes are never dropped.
+5. Parse each resume, map skill names to `config/skills.json`, and write dates as `YYYY-MM`.
+6. Write `data/processed/resumes.jsonl`, `vacancies.jsonl` and `summary.json` (counts at each step and skill coverage).
 
 Names and places are not reliably removed by step 3, so treat the files as personal data and do not publish them.
 
