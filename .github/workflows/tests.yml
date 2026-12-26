@@ -12,7 +12,8 @@ jobs:
           python-version: "3.13"
           cache: pip
       - run: pip install torch --index-url https://download.pytorch.org/whl/cpu
-      - run: pip install -r requirements.txt
+      - run: pip install -r requirements.txt -c requirements.lock ruff==0.17.8
+      - run: ruff check .
       - run: python -m spacy download en_core_web_sm
       - run: python -m pytest -q
       - name: Fresh setup works
@@ -30,10 +31,12 @@ jobs:
           python-version: "3.13"
           cache: pip
       - run: pip install torch --index-url https://download.pytorch.org/whl/cpu
-      - run: pip install -r requirements.txt
+      - run: pip install -r requirements.txt -c requirements.lock
+      - run: python -m pytest -m slow
       - run: python scripts/prepare_data.py
       - run: python scripts/evaluate_public.py --backend sbert
       - run: cat docs/EVALUATION_sbert.md >> "$GITHUB_STEP_SUMMARY"
+      - run: python scripts/counterfactual.py --backend sbert >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@v4
         with:
           name: evaluation-sbert

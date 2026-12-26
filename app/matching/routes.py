@@ -1,4 +1,3 @@
-import io
 
 import pandas as pd
 from flask import Blueprint, abort, flash, make_response, redirect, render_template, request, url_for
@@ -8,7 +7,7 @@ from ..extensions import db
 from ..models import Candidate, Job, MatchResult, MatchRun
 from ..services.access import candidate_or_404, job_or_404, visible_candidates, visible_jobs, visible_matches
 from ..utils.audit import log_activity
-from . import service
+from . import engine, service
 
 bp = Blueprint("matching", __name__, url_prefix="/matching")
 
@@ -28,12 +27,19 @@ def index():
                            counts={j.id: visible_matches(j).count() for j in jobs})
 
 
+def _csv_safe(value):
+    """Stop spreadsheet programs from running a text cell as a formula."""
+    if isinstance(value, str) and value.startswith(("=", "+", "-", "@", "\t", "\r")):
+        return "'" + value
+    return value
+
+
 def _results(job, min_score=0):
     cand_ids = visible_candidates().with_entities(Candidate.id)
     q = (MatchResult.query.filter(MatchResult.job_id == job.id, MatchResult.candidate_id.in_(cand_ids),
                                   MatchResult.final_score >= min_score)
-         .order_by(MatchResult.final_score.desc(), MatchResult.skill_score.desc(), MatchResult.candidate_id))
-    return q.all()
+         )
+    return sorted(q.all(), key=lambda r: (-r.final_score, -r.skill_score, engine.tie_key(r.candidate_id)))
 
 
 @bp.route("/job/<int:jid>", methods=["GET"])
@@ -67,11 +73,11 @@ def run(jid):
 def export_csv(jid):
     job = job_or_404(jid)
     rows = _results(job)
-    df = pd.DataFrame([{
+    df = pd.DataFrame([{k: _csv_safe(v) for k, v in {
         "Rank": i + 1, "Candidate": r.candidate.display_name, "Final %": r.final_score, "Skill": r.skill_score,
         "Semantic": r.semantic_score, "Experience": r.experience_score, "Education": r.education_score,
         "Matched skills": "; ".join(r.matched_skills or []), "Missing required skills": "; ".join(r.missing_skills or []),
-        "Review status": r.candidate.review_status} for i, r in enumerate(rows)])
+        "Review status": r.candidate.review_status}.items()} for i, r in enumerate(rows)])
     log_activity("match_export", "job", job.id, f"{len(rows)} rows")
     db.session.commit()
     resp = make_response(df.to_csv(index=False))

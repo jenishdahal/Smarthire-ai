@@ -1,4 +1,3 @@
-from sqlalchemy import event
 
 from ..extensions import db
 from .user import utcnow

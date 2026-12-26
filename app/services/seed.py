@@ -1,7 +1,7 @@
 """Seed fictional demo data. Resumes are parsed with the real parser; jobs are analysed with the real analyzer."""
 from ..extensions import db
 from ..matching import service as msvc
-from ..models import (ActivityLog, AgentConversation, Candidate, Job, MatchResult, MatchRun, Skill, User)
+from ..models import (ActivityLog, AgentConversation, Candidate, Job, MatchResult, MatchRun, User)
 from . import candidate_service
 from .dictionary import edu_dict, skills_dict
 from .job_analyzer import analyze_job

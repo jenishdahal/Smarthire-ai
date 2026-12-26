@@ -78,7 +78,8 @@ def _result_row(res: dict, candidate_id, job_id, run, model_name):
 def match_job(job: Job, candidates, user_id=None, kind="job_ranking"):
     """Score every candidate against one job; persist and return MatchResult rows ranked by score."""
     t0 = time.perf_counter()
-    candidates = list(candidates)
+    # A job is only ever scored against its owner's candidates, whoever starts the run.
+    candidates = [c for c in candidates if job.owner_id is None or c.owner_id == job.owner_id]
     emb = get_embedder(current_app.config)
     run = MatchRun(kind=kind, job_id=job.id, user_id=user_id, model_name=emb.name)
     db.session.add(run); db.session.flush()
@@ -111,7 +112,7 @@ def active_jobs_query(base_query):
 def recommend_for_candidate(candidate: Candidate, jobs, user_id=None):
     """Reverse matching: compare one candidate with the supplied (active) jobs."""
     t0 = time.perf_counter()
-    jobs = list(jobs)
+    jobs = [j for j in jobs if j.owner_id is None or j.owner_id == candidate.owner_id]
     emb = get_embedder(current_app.config)
     run = MatchRun(kind="reverse", candidate_id=candidate.id, user_id=user_id, model_name=emb.name)
     db.session.add(run); db.session.flush()
@@ -162,7 +163,7 @@ def matchable_pool(user):
 
 def ensure_job_matches(job: Job, user, force=False):
     """Return ranked MatchResult rows for the job, (re)computing when results are missing or stale."""
-    pool = matchable_pool(user)
+    pool = [c for c in matchable_pool(user) if job.owner_id is None or c.owner_id == job.owner_id]
     if not pool:
         return []
     stored = {r.candidate_id: r for r in MatchResult.query.filter(
@@ -172,4 +173,4 @@ def ensure_job_matches(job: Job, user, force=False):
         for r in stored.values())
     if stale:
         return match_job(job, pool, user.id, kind="agent" if not force else "job_ranking")
-    return sorted(stored.values(), key=lambda r: (-r.final_score, -r.skill_score, r.candidate_id))
+    return sorted(stored.values(), key=lambda r: (-r.final_score, -r.skill_score, engine.tie_key(r.candidate_id)))

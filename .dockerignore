@@ -8,3 +8,4 @@ instance/*.db
 *.zip
 data/raw/
 data/processed/
+data/labels/

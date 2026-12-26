@@ -5,8 +5,6 @@ in-memory SQLite database. Labels are author-defined, so the numbers are a demon
 real-world accuracy claim. Usage:  python scripts/evaluate.py [--backend auto|sbert|hashing] [--out docs/evaluation_report.md]
 """
 import argparse
-import os
-import re
 import statistics
 import sys
 import time
@@ -26,7 +24,7 @@ def main():
     from app.config import TestingConfig
     from app.extensions import db
     from app.matching import service as msvc
-    from app.matching.embeddings import get_embedder, reset_embedder
+    from app.matching.embeddings import get_embedder
     from app.models import Candidate, Job, MatchResult, User
     from app.services import candidate_service
     from app.services.analysis_helpers import expected_fields
@@ -87,7 +85,7 @@ def main():
 
         # ---- 2. matching, consistency, P@K / R@K, runtime ------------------------------------------
         cands = Candidate.query.all()
-        by_name = {c.full_name: c for c in cands}
+        {c.full_name: c for c in cands}
         sd, ed = skills_dict(), edu_dict()
         jobs = []
         for spec in JOBS:

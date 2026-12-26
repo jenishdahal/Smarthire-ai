@@ -14,21 +14,28 @@ Skill (deterministic)
     "related" = a different skill from the same configured family (e.g. Flask ~ Django) gets half credit.
 Semantic
     cosine of SBERT embeddings (job text vs candidate job-relevant text), clamped to [0,1] and linearly
-    rescaled: score = 100 * clip((cos - 0.10) / (0.70 - 0.10), 0, 1). TF-IDF cosine is reported as
+    rescaled: score = 100 * clip((cos - 0.10) / (1.00 - 0.10), 0, 1). TF-IDF cosine is reported as
     supporting evidence only and is NOT part of the final score.
 Experience
-    no requirement -> 100 ; unknown candidate experience -> 40 (conservative, flagged) ;
+    no requirement -> 100 ; unknown -> not scored (see Unknown values) ;
     candidate >= required -> 100 ; otherwise 100 * candidate / required.
 Education
-    no requirement -> 100 ; unknown -> 30 (conservative, flagged) ;
+    no requirement -> 100 ; unknown -> not scored (see Unknown values) ;
     level >= required -> 100 ; one level below -> 60 ; two below -> 30 ; else 0.
     If a required field is given and the candidate's fields don't include it, the score is capped at 70.
+Unknown values
+    A value the parser could not find is not penalised: the component takes the weighted mean of the
+    other components (the same as leaving it out) and is flagged for a recruiter to check.
+Ties
+    Equal results are ordered by a seeded hash, not by upload order.
 """
+import hashlib
 from dataclasses import dataclass, field
 from typing import List, Optional
 
 WEIGHTS = {"skill": 0.40, "semantic": 0.30, "experience": 0.20, "education": 0.10}
-COS_LOW, COS_HIGH = 0.10, 0.70
+COS_LOW, COS_HIGH = 0.10, 1.00
+TIE_SEED = 2026
 UNKNOWN_EXPERIENCE_SCORE = 40.0
 UNKNOWN_EDUCATION_SCORE = 30.0
 NO_SKILLS_LISTED_SCORE = 50.0
@@ -166,6 +173,17 @@ def score_pair(job: JobSpec, cand: CandidateSpec, cosine: float, related_fn=None
     sem = semantic_score(cosine)
     ex, exd = experience_score(job.min_experience_years, cand.experience_years)
     ed, edd = education_score(job.education_level, job.education_field, cand.education_level, cand.education_fields)
+    scores = {"skill": s, "semantic": sem, "experience": ex, "education": ed}
+    unknown = [n for n, required, d in (("experience", job.min_experience_years, exd),
+                                        ("education", job.education_level, edd)) if required and d["unknown"]]
+    if unknown:
+        known = {n: v for n, v in scores.items() if n not in unknown}
+        neutral = sum(WEIGHTS[n] * v for n, v in known.items()) / sum(WEIGHTS[n] for n in known)
+        ex = neutral if "experience" in unknown else ex
+        ed = neutral if "education" in unknown else ed
+        for d in (exd if "experience" in unknown else None, edd if "education" in unknown else None):
+            if d:
+                d["policy"] = "unknown, not scored (verify manually)"
     final = combine(s, sem, ex, ed)
 
     strengths, gaps = [], []
@@ -208,7 +226,7 @@ def score_pair(job: JobSpec, cand: CandidateSpec, cosine: float, related_fn=None
         f"Skills: {len(sd['matched_required'])}/{sd['required_total']} required matched"
         + (f", {len(sd['matched_preferred'])}/{sd['preferred_total']} preferred" if sd['preferred_total'] else "")
         + f". Experience: {exd['policy']}. Education: {edd['policy']}. "
-        "This is a decision-support estimate based on job-related qualifications only; a human recruiter makes the final decision."
+        "This is a relative score, not a probability. It is a decision-support estimate based on job-related qualifications only; a human recruiter makes the final decision."
     )
     return {
         "skill_score": round(s, 2), "semantic_score": round(sem, 2), "experience_score": round(ex, 2),
@@ -222,6 +240,10 @@ def score_pair(job: JobSpec, cand: CandidateSpec, cosine: float, related_fn=None
     }
 
 
+def tie_key(identifier):
+    return hashlib.sha256(f"{TIE_SEED}:{identifier}".encode()).hexdigest()
+
+
 def rank(results):
-    """Sort by descending final score; ties broken by skill score then id for determinism."""
-    return sorted(results, key=lambda r: (-r["final_score"], -r["skill_score"], r.get("candidate_id", 0)))
+    """Sort by descending final score, then skill score, then a seeded hash (repeatable, not upload order)."""
+    return sorted(results, key=lambda r: (-r["final_score"], -r["skill_score"], tie_key(r.get("candidate_id", 0))))

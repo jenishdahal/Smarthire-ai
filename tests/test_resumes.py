@@ -7,7 +7,7 @@ from app.models import Candidate
 from app.services.dictionary import edu_dict, skills_dict
 from app.services.resume_parser import ExtractionError, extract_text, parse_resume
 from app.services.sample_content import RESUMES
-from tests.conftest import blank_pdf_bytes, docx_bytes, login, make_user, pdf_bytes
+from tests.conftest import blank_pdf_bytes, docx_bytes, pdf_bytes
 
 
 def upload(client, name, data, mime=None):

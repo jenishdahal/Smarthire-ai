@@ -17,7 +17,8 @@ MAX_PDF_PAGES = 30
 MONTHS = {m: i for i, m in enumerate(
     ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"], 1)}
 _MON = r"(?:jan|feb|mar|apr|may|jun|jul|aug|sep|sept|oct|nov|dec)[a-z]*\.?"
-_DATE = rf"(?:{_MON}\s+)?(?:19|20)\d{{2}}"
+_NUMERIC = r"(?:(?:0?[1-9]|1[0-2])[/.](?:19|20)\d{2}|(?:19|20)\d{2}[-/](?:0[1-9]|1[0-2])(?!\d))"
+_DATE = rf"(?:{_NUMERIC}|(?:{_MON}\s+)?(?:19|20)\d{{2}})"
 RANGE_RE = re.compile(rf"(?P<s>{_DATE})\s*(?:-|–|—|to|until)\s*(?P<e>{_DATE}|present|current|now|ongoing|till date|today)", re.I)
 EMAIL_RE = re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}")
 PHONE_RE = re.compile(r"(?<![\w.])(\+?\d[\d\s().-]{7,18}\d)(?![\w])")
@@ -145,6 +146,10 @@ def _month_index(d: str):
     if d in ("present", "current", "now", "ongoing", "till date", "today"):
         t = date.today()
         return t.year, t.month
+    numeric = re.fullmatch(r"(\d{1,2})[/.](\d{4})", d) or re.fullmatch(r"(\d{4})[-/](\d{2})", d)
+    if numeric:
+        a, b = (int(x) for x in numeric.groups())
+        return (b, a) if b > 12 else (a, b)
     y = re.search(r"(19|20)\d{2}", d)
     if not y:
         return None

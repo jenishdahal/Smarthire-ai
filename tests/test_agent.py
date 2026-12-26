@@ -170,9 +170,9 @@ def test_agent_http_api_and_conversation_privacy(seeded, app):
     assert r2.get_json()["payload"]["rows"][0]["name"] == "Aarav Sharma"  # context carried over
     assert len(AgentConversation.query.get(d["conversation_id"]).messages) == 4
     assert c.post("/agent/api/message", json={"message": ""}).status_code == 400
-    eve = make_user("eve@example.com"); ec = app.test_client(); login(ec, "eve@example.com")
+    make_user("eve@example.com"); ec = app.test_client(); login(ec, "eve@example.com")
     assert ec.get(f"/agent/api/conversation/{d['conversation_id']}").status_code == 404
-    ad = make_user("adm@example.com", "admin"); ac = app.test_client(); login(ac, "adm@example.com")
+    make_user("adm@example.com", "admin"); ac = app.test_client(); login(ac, "adm@example.com")
     assert ac.get(f"/agent/api/conversation/{d['conversation_id']}").status_code == 404  # private even from admins
     assert app.test_client().post("/agent/api/message", json={"message": "x"}).status_code in (302, 401)
 

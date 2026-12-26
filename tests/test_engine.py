@@ -52,7 +52,7 @@ def test_skill_score_no_skills_listed_is_neutral_and_flagged():
     assert score == E.NO_SKILLS_LISTED_SCORE and d["not_specified"]
 
 
-@pytest.mark.parametrize("cos,expected", [(0.10, 0), (0.70, 100), (0.40, 50), (1.0, 100), (-0.5, 0), (None, 0), (float("nan"), 0), ("bad", 0)])
+@pytest.mark.parametrize("cos,expected", [(0.10, 0), (0.70, 200 / 3), (0.55, 50), (1.0, 100), (-0.5, 0), (None, 0), (float("nan"), 0), ("bad", 0)])
 def test_semantic_mapping(cos, expected):
     assert E.semantic_score(cos) == pytest.approx(expected)
 
@@ -81,7 +81,7 @@ def test_education_field_cap():
 def test_score_pair_end_to_end_known_values():
     job = E.JobSpec(required_skills=["Python", "Flask"], min_experience_years=4, education_level="master")
     cand = E.CandidateSpec(skills=["Python"], experience_years=2, education_level="bachelor")
-    r = E.score_pair(job, cand, cosine=0.40)
+    r = E.score_pair(job, cand, cosine=0.55)
     # skill 50, semantic 50, experience 50, education 60 -> 20 + 15 + 10 + 6 = 51
     assert (r["skill_score"], r["semantic_score"], r["experience_score"], r["education_score"]) == (50, 50, 50, 60)
     assert r["final_score"] == 51.0

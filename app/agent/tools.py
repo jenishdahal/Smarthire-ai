@@ -1,8 +1,7 @@
 """Approved, validated application tools the assistant may call. The agent can never run arbitrary
 code, SQL or shell commands - it can only invoke functions registered here, with typed arguments."""
-import re
 from dataclasses import dataclass
-from typing import Any, Callable
+from typing import Callable
 
 from flask import current_app
 from sqlalchemy import or_
